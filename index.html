@@ -415,6 +415,16 @@
       </a>
 
 
+      <a class="tile span-6" href="https://github.com/Hosoin/Clueless" target="_blank" rel="noreferrer">
+        <span class="kicker" data-ko="팀 프로젝트 · SeSAC Microsoft AI School · 2026.11 ~ 2026.12">Team project · SeSAC Microsoft AI School · Nov – Dec 2026</span>
+        <h3 data-ko="Clueless — 옷 사진 분석·코디 추천 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Clueless — clothing photo analysis <span class="arrow">↗</span></h3>
+        <p data-ko="7명 팀에서 ML을 맡았습니다. 배경을 제거한 사진에서 FashionCLIP 임베딩을 뽑고, 고정한 임베딩 위에 분류 헤드(MLP)를 PyTorch로 학습시켰습니다. 팀 백엔드가 호출하는 ML API를 FastAPI로 만들고, Docker 이미지로 Azure VM에 배포했습니다(CI를 통과하면 다시 빌드, 실패하면 이전 버전으로).">ML role on a team of 7: background removal → FashionCLIP embeddings → an MLP head trained in PyTorch on the frozen embeddings. Built the FastAPI ML API the team's backend calls and deployed it as a Docker image on an Azure VM (rebuild after CI passes, rollback on failure).</p>
+        <p class="pdr" data-ko="문제: 모델과 라벨이 어긋나는 사진 → 교차검증으로 예측과 라벨이 다른 사진 289장을 검토 목록으로 → 4분류 정확도 0.961 → 0.970">Problem: photos where model and label disagree → flagged 289 photos with cross-validation for review → 4-class accuracy 0.961 → 0.970</p>
+        <div class="spacer"></div>
+        <div class="big">0.974<small data-ko="4분류 정확도">4-class accuracy</small></div>
+        <ul class="tags"><li>PyTorch</li><li>FashionCLIP</li><li>FastAPI</li><li>Docker</li><li>Azure</li></ul>
+      </a>
+
       <a class="tile span-6" href="https://github.com/nopgae/nlp-text-embedding-comparison" target="_blank" rel="noreferrer">
         <span class="kicker" data-ko="멀티모달">Multimodal</span>
         <h3 data-ko="N-gram에서 CLIP까지 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">From N-grams to CLIP <span class="arrow">↗</span></h3>
@@ -465,6 +475,21 @@
         <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>AppKit</li></ul>
         </div>
         <img class="shot" src="img/lyrics-overlay.jpg" width="1000" height="636" loading="lazy" alt="Lyrics Overlay full-lyrics window showing synced lyrics and album art">
+      </a>
+      <a class="tile span-3" href="https://github.com/nopgae/job-apply-agent" target="_blank" rel="noreferrer">
+        <span class="kicker" data-ko="개인 · 2026.11 ~">Personal · Nov 2026 –</span>
+        <h3>job-apply-agent <span class="arrow">↗</span></h3>
+        <p data-ko="다섯 곳에서 채용 공고를 모으고 Claude의 구조화 출력으로 공고의 자격요건을 경험 목록과 대조합니다.">Collects postings from five Korean job sites and matches each requirement against a list of verified experience with Claude structured output.</p>
+        <p class="pdr" data-ko="문제: 근거 없이 &quot;충족&quot;이라고 답하는 모델 → 인용한 근거 문장이 경험 목록에 없으면 코드에서 &quot;미충족&quot;으로 바꿈">Problem: a model answering &quot;met&quot; without evidence → a &quot;met&quot; whose quoted evidence is not in the list is downgraded to unmet in code</p>
+        <ul class="tags"><li>Python</li><li>Claude API</li></ul>
+      </a>
+      <a class="tile span-3" href="https://github.com/nopgae/used-car-compare" target="_blank" rel="noreferrer">
+        <span class="kicker" data-ko="웹 앱 · 2026.11">Web app · Nov 2026</span>
+        <h3 data-ko="중고차 공매 시세 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Vehicle auction prices <span class="arrow">↗</span></h3>
+        <p data-ko="온비드 공공 API의 차량 공매 결과를 MySQL에 모아 시세를 보여 주는 Next.js 웹앱입니다.">Next.js app that collects vehicle auction results from the Onbid public API into MySQL and shows the prices.</p>
+        <p class="pdr" data-ko="문제: 매일 쌓이는 공매 결과 → 작업마다 호출 수·저장 건수·오류를 기록하고, 수집·적재·내보내기·배포를 스크립트 하나로 매일 실행, Vitest 테스트 28개">Problem: auction results that change daily → per-job log of calls, saved rows and errors; one script runs collection, loading, export and deployment daily; 28 Vitest tests</p>
+        <div class="big">78,085<small data-ko="공매 결과">auction results</small></div>
+        <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>MySQL</li></ul>
       </a>
       <a class="tile span-3" href="https://price-tracker-theta-umber.vercel.app" target="_blank" rel="noreferrer">
         <span class="kicker" data-ko="웹 앱 &lt;span class=&quot;live&quot;&gt;● 운영 중&lt;/span&gt;">Web app <span class="live">● LIVE</span></span>
