@@ -487,7 +487,7 @@
         <span class="kicker" data-ko="웹 앱 · 2026.11~12">Web app · Nov–Dec 2026</span>
         <h3 data-ko="중고차 공매 시세 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Vehicle auction prices <span class="arrow">↗</span></h3>
         <p data-ko="온비드 공공 API의 차량 공매 결과 7.9만 건을 MySQL에 모아 낙찰가와 낙찰까지 걸리는 회차를 추정하는 Next.js 웹앱입니다.">Next.js app that collects 79K vehicle auction results from the Onbid public API into MySQL and estimates winning bids and how many rounds an item takes to sell.</p>
-        <p class="pdr" data-ko="문제: 공매 낙찰가와 회수 시점을 믿을 만하게 추정하기 → 과거 데이터로만 학습해 6개월씩 4번 검증, 최저입찰가 하한 적용, 회차를 이어 붙인 카플란-마이어 누적 낙찰 곡선, Vitest 테스트 40개">Problem: estimating auction prices and time to sale you can trust → trained only on earlier data and tested on four 6-month windows, minimum-bid floor, Kaplan–Meier sale curves by round, 40 Vitest tests</p>
+        <p class="pdr" data-ko="문제: 공매 낙찰가와 회수 시점을 믿을 만하게 추정하기 → 과거 데이터로만 학습해 6개월씩 4번 검증, 최저입찰가 하한 적용, 회차를 이어 붙인 카플란-마이어 누적 낙찰 곡선, GitHub Actions로 하루 두 번 자동 수집·배포, Vitest 테스트 40개">Problem: estimating auction prices and time to sale you can trust → trained only on earlier data and tested on four 6-month windows, minimum-bid floor, Kaplan–Meier sale curves by round, collected and deployed twice a day by GitHub Actions, 40 Vitest tests</p>
         <div class="big">20–22%<small data-ko="낙찰가 오차 중앙값 · 6개월×4번 검증">median price error · 4 walk-forward windows</small></div>
         <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>MySQL</li></ul>
       </a>
