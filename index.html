@@ -374,15 +374,15 @@
         <span class="kicker" data-ko="저는">Who I am</span>
         <p style="margin-top:0.75rem" data-ko="미국에서 13년을 지내고 돌아와 &lt;strong&gt;서울&lt;/strong&gt;에서 일하는 데이터 사이언티스트입니다. &lt;strong&gt;Penn State에서 응용데이터과학&lt;/strong&gt;을 전공했고(2025년 학사), 재학 중 대규모 멀티모달 감정 데이터셋 연구의 연구보조원으로 일했습니다. 지금은 서울시 청년취업사관학교(SeSAC) 마포에서 Microsoft AI·클라우드 과정 5기(600시간, 2026.10~2027.02)를 수강하고 있습니다.">I'm a data scientist based in <strong>Seoul</strong>, back in Korea after 13 years in the US. I studied <strong>Applied Data Science at Penn State</strong> (B.S., 2025), where I worked as a research assistant on a large-scale multimodal emotion dataset. I'm now in SeSAC Mapo's Microsoft AI &amp; Cloud Program, Cohort 5 (600 hours, Oct 2026 – Feb 2027).</p>
         <p data-ko="주로 모델링과 엔지니어링 사이의 일을 합니다. 데이터를 수집·정제하고, 모델을 학습시켜 정직하게 평가한 뒤, API·대시보드·작은 앱처럼 사람들이 쓸 수 있는 형태로 만듭니다. 특히 &lt;strong&gt;물류·운영&lt;/strong&gt; 분야의 ML과 자동화에 관심이 많습니다.">Most of my work sits between modeling and engineering: scraping and cleaning data, training and honestly evaluating models, then wrapping the result in something people can use — an API, a dashboard, or a small app. I'm especially interested in ML and automation for <strong>logistics and operations</strong>.</p>
-        <p data-ko="&lt;strong&gt;한국어와 영어&lt;/strong&gt; 모두 원어민 수준입니다 (TOEIC Speaking 160, AL).">Fully bilingual in <strong>Korean and English</strong> (TOEIC Speaking 160, AL).</p>
+        <p data-ko="&lt;strong&gt;한국어와 영어&lt;/strong&gt; 모두 원어민 수준입니다 (TOEIC Speaking 160, AL). 2026년 12월 Microsoft Certified: Azure AI Fundamentals를 취득했습니다.">Fully bilingual in <strong>Korean and English</strong> (TOEIC Speaking 160, AL). Microsoft Certified: Azure AI Fundamentals (Dec 2026).</p>
       </div>
       <div class="tile span-2">
         <span class="kicker" data-ko="기술 스택">Stack</span>
         <dl class="stack">
           <div><dt data-ko="언어">Languages</dt><dd>Python, SQL, R, JavaScript, TypeScript</dd></div>
-          <div><dt data-ko="데이터·ML">Data &amp; ML</dt><dd>pandas, NumPy, scikit-learn, XGBoost, PyTorch, Hugging Face</dd></div>
-          <div><dt>AI · LLM</dt><dd>Claude API, LLaVA, Claude Code, ChatGPT</dd></div>
-          <div><dt data-ko="자동화·도구">Automation &amp; tools</dt><dd>Playwright, Beautiful Soup, Git, GitHub Actions, Docker</dd></div>
+          <div><dt data-ko="데이터·ML">Data &amp; ML</dt><dd>pandas, NumPy, scikit-learn, XGBoost, PyTorch, Hugging Face, FashionCLIP</dd></div>
+          <div><dt>AI · LLM</dt><dd>Claude API (structured output), MCP servers, Azure OpenAI, LLaVA, Claude Code</dd></div>
+          <div><dt data-ko="백엔드·클라우드·도구">Backend, cloud &amp; tools</dt><dd>FastAPI, Next.js, MySQL, Playwright, Docker, Azure VM, GitHub Actions, Git</dd></div>
         </dl>
       </div>
     </div>
@@ -391,6 +391,35 @@
   <section id="work" aria-labelledby="work-h">
     <div class="section-head"><h2 id="work-h" data-ko="데이터분석 · ML">Data analysis &amp; ML</h2><span class="idx">02</span></div>
     <div class="bento">
+      <a class="tile span-6" href="https://github.com/Hosoin/Clueless" target="_blank" rel="noreferrer">
+        <span class="kicker" data-ko="팀 프로젝트 · SeSAC Microsoft AI School · 2026.11 ~ 2026.12">Team project · SeSAC Microsoft AI School · Nov – Dec 2026</span>
+        <h3 data-ko="Clueless — 옷 사진 분석·코디 추천 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Clueless — clothing photo analysis <span class="arrow">↗</span></h3>
+        <p data-ko="7명 팀에서 ML을 맡았습니다. 배경을 제거한 사진에서 FashionCLIP 임베딩을 뽑고, 고정한 임베딩 위에 분류 헤드(MLP)를 PyTorch로 학습시켰습니다. 팀 백엔드가 호출하는 ML API를 FastAPI로 만들고, Docker 이미지로 Azure VM에 배포했습니다(CI를 통과하면 다시 빌드, 실패하면 이전 버전으로).">ML role on a team of 7: background removal → FashionCLIP embeddings → an MLP head trained in PyTorch on the frozen embeddings. Built the FastAPI ML API the team's backend calls and deployed it as a Docker image on an Azure VM (rebuild after CI passes, rollback on failure).</p>
+        <p class="pdr" data-ko="문제: 모델과 라벨이 어긋나는 사진 → 교차검증으로 예측과 라벨이 다른 사진 289장을 검토 목록으로 → 4분류 정확도 0.961 → 0.970. 팀원이 직접 찍은 사진 185장으로 시험하니 0.859로 떨어져, 실제 사진 842장을 섞어 다시 학습해 실사진 시험 정확도를 0.843 → 0.871로 올렸고 잘못 찍힌 사진은 다시 찍도록 안내">Problem: photos where model and label disagree → flagged 289 photos with cross-validation for review → 4-class accuracy 0.961 → 0.970. On 185 photos teammates took themselves it fell to 0.859, so I retrained with 842 real photos mixed in (real-photo test 0.843 → 0.871) and added a prompt to retake badly shot photos.</p>
+        <div class="spacer"></div>
+        <div class="big">0.974<small data-ko="4분류 정확도">4-class accuracy</small></div>
+        <ul class="tags"><li>PyTorch</li><li>FashionCLIP</li><li>FastAPI</li><li>Docker</li><li>Azure</li></ul>
+      </a>
+
+      <a class="tile span-4" href="https://nopgae.github.io/used-car-compare/" target="_blank" rel="noreferrer">
+        <span class="kicker" data-ko="개인 · 2026.11 ~ &lt;span class=&quot;live&quot;&gt;● 운영 중&lt;/span&gt;">Personal · Nov 2026 – <span class="live">● LIVE</span></span>
+        <h3 data-ko="중고차 공매 시세 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Vehicle auction prices <span class="arrow">↗</span></h3>
+        <p data-ko="온비드 공공 API의 차량 공매 결과 7.9만 건을 MySQL에 모아 낙찰가와 낙찰까지 걸리는 회차를 추정하고, 지금 진행 중인 공매를 사진 카드로 보여 주는 Next.js 웹앱입니다. 코드는 github.com/nopgae/used-car-compare에 있습니다.">Next.js app that collects 79K vehicle auction results from the Onbid public API into MySQL, estimates winning bids and how many rounds an item takes to sell, and shows auctions open now as photo cards. Code: github.com/nopgae/used-car-compare.</p>
+        <p class="pdr" data-ko="문제: 공매 낙찰가와 회수 시점을 믿을 만하게 추정하기 → 과거 데이터로만 학습해 6개월씩 4번 검증, 최저입찰가 하한 적용, 첫 회차 낙찰 여부는 로지스틱 회귀(AUC 0.79, 단순 규칙 0.77), 회차별 누적 낙찰률은 안 팔린 채 끝난 공매를 따로 세는 방식(Aalen-Johansen)으로 계산, GitHub Actions로 하루 두 번 자동 수집·배포, Vitest 테스트 54개">Problem: estimating auction prices and time to sale you can trust → trained only on earlier data and tested on four 6-month windows, minimum-bid floor, first-round sale predicted with logistic regression (AUC 0.79 vs. 0.77 for a simple rule), cumulative sale rates by round that count auctions ended unsold as a separate outcome (Aalen–Johansen), collected and deployed twice a day by GitHub Actions, 54 Vitest tests</p>
+        <div class="spacer"></div>
+        <div class="big">20–22%<small data-ko="낙찰가 오차 중앙값 · 6개월×4번 검증">median price error · 4 walk-forward windows</small></div>
+        <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>MySQL</li><li>GitHub Actions</li></ul>
+      </a>
+      <a class="tile span-2" href="https://github.com/nopgae/reddit-sentiment-roberta" target="_blank" rel="noreferrer">
+        <span class="kicker" data-ko="개인 · 2025.08 ~ 2026.10">Personal · Aug 2025 – Oct 2026</span>
+        <h3 data-ko="Reddit 감성·감정 분석 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Reddit Sentiment &amp; Emotion <span class="arrow">↗</span></h3>
+        <p data-ko="수집부터 시각화까지 혼자 만든 파이프라인입니다. 텍스트 게시물은 사전학습 RoBERTa로 감성을 점수화하고, 이미지 게시물로 넓혀 GoEmotions(28개 감정) 라벨과 LLaVA 7B로 감정을 일으킨 이미지 요소를 뽑았습니다(feelreel-mini). 연구실 코드·데이터와는 별개입니다.">A pipeline I built alone, from collection to charts: pre-trained RoBERTa sentiment scores for text posts, then GoEmotions labels (28 emotions) and LLaVA 7B on image posts to find what triggered the emotion (feelreel-mini). Separate from the lab's code and data.</p>
+        <p class="pdr" data-ko="문제: 물류와 이커머스 커뮤니티의 반응 차이 → 7개 커뮤니티 게시물 563개를 사전학습 RoBERTa로 점수화 → r/supplychain +0.11 vs r/ecommerce −0.31">Problem: how do logistics vs. e-commerce communities feel? → Scored 563 posts across 7 subreddits with a pre-trained RoBERTa model → r/supplychain +0.11 vs r/ecommerce −0.31.</p>
+        <div class="spacer"></div>
+        <div class="big">563<small data-ko="게시물 · 7개 커뮤니티">posts · 7 subs</small></div>
+        <ul class="tags"><li>RoBERTa</li><li>Hugging Face</li><li>LLaVA</li></ul>
+      </a>
+
       <div class="tile span-4">
         <span class="kicker" data-ko="연구보조원 · Penn State · 2024.06 ~ 2025.03">Research Assistant · Penn State · Jun 2024 – Mar 2025</span>
         <h3 data-ko="FeelReel — 멀티모달 감정 벤치마크">FeelReel — multimodal emotion benchmark</h3>
@@ -403,29 +432,7 @@
         <ul class="tags"><li>Reddit API / PRAW</li><li data-ko="데이터 정제">Data curation</li><li>MTurk</li></ul>
       </div>
 
-
-      <a class="tile span-2" href="https://github.com/nopgae/reddit-sentiment-roberta" target="_blank" rel="noreferrer">
-        <span class="kicker" data-ko="개인 · 2025.08 ~ 2026.10">Personal · Aug 2025 – Oct 2026</span>
-        <h3 data-ko="Reddit 감성·감정 분석 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Reddit Sentiment &amp; Emotion <span class="arrow">↗</span></h3>
-        <p data-ko="수집부터 시각화까지 혼자 만든 파이프라인입니다. 텍스트 게시물은 사전학습 RoBERTa로 감성을 점수화하고, 이미지 게시물로 넓혀 GoEmotions(28개 감정) 라벨과 LLaVA 7B로 감정을 일으킨 이미지 요소를 뽑았습니다(feelreel-mini). 연구실 코드·데이터와는 별개입니다.">A pipeline I built alone, from collection to charts: pre-trained RoBERTa sentiment scores for text posts, then GoEmotions labels (28 emotions) and LLaVA 7B on image posts to find what triggered the emotion (feelreel-mini). Separate from the lab's code and data.</p>
-        <p class="pdr" data-ko="문제: 물류와 이커머스 커뮤니티의 반응 차이 → 7개 커뮤니티 게시물 563개를 사전학습 RoBERTa로 점수화 → r/supplychain +0.11 vs r/ecommerce −0.31">Problem: how do logistics vs. e-commerce communities feel? → Scored 563 posts across 7 subreddits with a pre-trained RoBERTa model → r/supplychain +0.11 vs r/ecommerce −0.31.</p>
-        <div class="spacer"></div>
-        <div class="big">563<small data-ko="게시물 · 7개 커뮤니티">posts · 7 subs</small></div>
-        <ul class="tags"><li>RoBERTa</li><li>Hugging Face</li><li>LLaVA</li></ul>
-      </a>
-
-
-      <a class="tile span-6" href="https://github.com/Hosoin/Clueless" target="_blank" rel="noreferrer">
-        <span class="kicker" data-ko="팀 프로젝트 · SeSAC Microsoft AI School · 2026.11 ~ 2026.12">Team project · SeSAC Microsoft AI School · Nov – Dec 2026</span>
-        <h3 data-ko="Clueless — 옷 사진 분석·코디 추천 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Clueless — clothing photo analysis <span class="arrow">↗</span></h3>
-        <p data-ko="7명 팀에서 ML을 맡았습니다. 배경을 제거한 사진에서 FashionCLIP 임베딩을 뽑고, 고정한 임베딩 위에 분류 헤드(MLP)를 PyTorch로 학습시켰습니다. 팀 백엔드가 호출하는 ML API를 FastAPI로 만들고, Docker 이미지로 Azure VM에 배포했습니다(CI를 통과하면 다시 빌드, 실패하면 이전 버전으로).">ML role on a team of 7: background removal → FashionCLIP embeddings → an MLP head trained in PyTorch on the frozen embeddings. Built the FastAPI ML API the team's backend calls and deployed it as a Docker image on an Azure VM (rebuild after CI passes, rollback on failure).</p>
-        <p class="pdr" data-ko="문제: 모델과 라벨이 어긋나는 사진 → 교차검증으로 예측과 라벨이 다른 사진 289장을 검토 목록으로 → 4분류 정확도 0.961 → 0.970">Problem: photos where model and label disagree → flagged 289 photos with cross-validation for review → 4-class accuracy 0.961 → 0.970</p>
-        <div class="spacer"></div>
-        <div class="big">0.974<small data-ko="4분류 정확도">4-class accuracy</small></div>
-        <ul class="tags"><li>PyTorch</li><li>FashionCLIP</li><li>FastAPI</li><li>Docker</li><li>Azure</li></ul>
-      </a>
-
-      <a class="tile span-6" href="https://github.com/nopgae/nlp-text-embedding-comparison" target="_blank" rel="noreferrer">
+      <a class="tile span-2" href="https://github.com/nopgae/nlp-text-embedding-comparison" target="_blank" rel="noreferrer">
         <span class="kicker" data-ko="멀티모달">Multimodal</span>
         <h3 data-ko="N-gram에서 CLIP까지 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">From N-grams to CLIP <span class="arrow">↗</span></h3>
         <p data-ko="n-gram부터 Word2Vec, GloVe, ELMo, BERT까지 텍스트 표현을 비교하고, BERT + ResNet-50 멀티모달 결합과 CLIP 제로샷 분류까지 다뤘습니다.">Text representations from n-grams through Word2Vec, GloVe, ELMo, and BERT — plus BERT + ResNet-50 multimodal fusion and CLIP zero-shot classification.</p>
@@ -459,15 +466,15 @@
       <a class="tile span-6" href="https://github.com/nopgae/starbucks-parking-finder" target="_blank" rel="noreferrer">
         <span class="kicker" data-ko="데이터 파이프라인 + AI 스킬">Data pipeline + AI skill</span>
         <h3 data-ko="스타벅스 주차 검색 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Starbucks Parking Finder <span class="arrow">↗</span></h3>
-        <p data-ko="공식 매장 찾기는 주차 정보가 자유 텍스트라 &quot;2시간 이상 무료 주차&quot; 같은 조건으로 거를 수 없습니다. 전국 매장의 주차 안내를 모아 규칙 파서로 정리하고, Claude·ChatGPT 같은 AI가 매장별 안내 원문을 근거로 답하도록 지역별 데이터와 검색 스크립트를 스킬로 묶었습니다.">The official store locator only has free-text parking notes, so you can't filter by "free parking for 2+ hours". I collected every store's note, classified them with a rule-based parser, and packaged per-region data and a search script as a skill so AI assistants like Claude or ChatGPT answer from each store's original note.</p>
+        <p data-ko="공식 매장 찾기는 주차 정보가 자유 텍스트라 &quot;2시간 이상 무료 주차&quot; 같은 조건으로 거를 수 없습니다. 전국 매장의 주차 안내를 모아 규칙 파서로 정리하고, Claude·ChatGPT 같은 AI가 매장별 안내 원문을 근거로 답하도록 지역별 데이터와 검색 스크립트를 스킬로 묶었습니다. 검색 스크립트는 공식 Python SDK로 find_parking 도구로 감싼 MCP 서버로도 만들어 Claude Code에 연결했습니다.">The official store locator only has free-text parking notes, so you can't filter by "free parking for 2+ hours". I collected every store's note, classified them with a rule-based parser, and packaged per-region data and a search script as a skill so AI assistants like Claude or ChatGPT answer from each store's original note. The search script also runs as an MCP server (official Python SDK, a find_parking tool) connected to Claude Code.</p>
         <p class="pdr" data-ko="문제: 거를 수 없는 주차 메모 → Playwright로 요청 구조 분석 후 그 요청을 직접 호출해 수집, 규칙 파서(표본 50개, AI 라벨 기준 정확도 82%→92%, 단위 테스트 21개, CI), AI용 데이터·스킬 → 매장 2,212곳, 주차 안내 2,199곳">Problem: unfilterable parking notes → found the store-locator request with Playwright and called it directly, rule-based parser (82% → 92% on a 50-note sample, AI-labeled; 21 unit tests, CI), AI-readable data and skill → 2,212 stores, 2,199 with a parking note.</p>
         <div class="spacer"></div>
         <div class="big">2,212<small data-ko="매장 · 표본 정확도 92% (AI 라벨)">stores · 92% sample accuracy (AI-labeled)</small></div>
-        <ul class="tags"><li>TypeScript</li><li>Playwright</li><li>Python</li><li>GitHub Actions</li></ul>
+        <ul class="tags"><li>TypeScript</li><li>Playwright</li><li>Python</li><li>MCP</li><li>GitHub Actions</li></ul>
       </a>
       <a class="tile span-6 with-shot" href="https://github.com/nopgae/lyrics-overlay" target="_blank" rel="noreferrer">
         <div>
-        <span class="kicker" data-ko="macOS 앱">macOS app</span>
+        <span class="kicker" data-ko="macOS 앱 · v1.1.1 (2026.12)">macOS app · v1.1.1 (Dec 2026)</span>
         <h3>Lyrics Overlay <span class="arrow">↗</span></h3>
         <p data-ko="지금 재생 중인 곡의 싱크 가사를 메뉴바, 노래방 패널, 전체 가사 창, 노치 아래에 띄우는 네이티브 macOS 앱입니다. Apple Music, Spotify, YouTube Music(웹·앱), 로컬 파일을 지원합니다.">A native macOS app that shows time-synced lyrics for whatever is playing in the menu bar, a karaoke panel, a full-lyrics window, or under the notch. Works with Apple Music, Spotify, YouTube Music (web and app) and local files.</p>
         <p class="pdr" data-ko="문제: 작업 중에 싱크 가사를 볼 방법이 없음 → 플레이어별로 재생 정보를 읽고(AppleScript, 브라우저 JS, 시스템 Now Playing), LRCLIB·NetEase 가사를 곡 길이로 검증해 캐시 → 파싱·싱크 핵심 로직 단위 테스트(swift test)">Problem: no synced lyrics while working → Read playback per player (AppleScript, browser JS, system Now Playing), fetch LRCLIB/NetEase lyrics validated by track length and cached → Unit-tested parsing and sync core (swift test).</p>
@@ -479,24 +486,9 @@
       <a class="tile span-3" href="https://github.com/nopgae/job-apply-agent" target="_blank" rel="noreferrer">
         <span class="kicker" data-ko="개인 · 2026.11 ~">Personal · Nov 2026 –</span>
         <h3>job-apply-agent <span class="arrow">↗</span></h3>
-        <p data-ko="다섯 곳에서 채용 공고를 모으고 Claude의 구조화 출력으로 공고의 자격요건을 경험 목록과 대조합니다.">Collects postings from five Korean job sites and matches each requirement against a list of verified experience with Claude structured output.</p>
+        <p data-ko="다섯 곳에서 채용 공고를 모으고 Claude의 구조화 출력으로 공고의 자격요건을 경험 목록과 대조합니다. 지원서 입력은 Claude Code가 브라우저를 조작해 채우고, 제출 전에 건별로 검토 단계를 거칩니다.">Collects postings from five Korean job sites and matches each requirement against a list of verified experience with Claude structured output. Claude Code fills application forms in the browser, and each one goes through a review step before it is submitted.</p>
         <p class="pdr" data-ko="문제: 근거 없이 &quot;충족&quot;이라고 답하는 모델 → 인용한 근거 문장이 경험 목록에 없으면 코드에서 &quot;미충족&quot;으로 바꿈">Problem: a model answering &quot;met&quot; without evidence → a &quot;met&quot; whose quoted evidence is not in the list is downgraded to unmet in code</p>
         <ul class="tags"><li>Python</li><li>Claude API</li></ul>
-      </a>
-      <a class="tile span-3" href="https://github.com/nopgae/used-car-compare" target="_blank" rel="noreferrer">
-        <span class="kicker" data-ko="웹 앱 · 2026.11~12">Web app · Nov–Dec 2026</span>
-        <h3 data-ko="중고차 공매 시세 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Vehicle auction prices <span class="arrow">↗</span></h3>
-        <p data-ko="온비드 공공 API의 차량 공매 결과 7.9만 건을 MySQL에 모아 낙찰가와 낙찰까지 걸리는 회차를 추정하는 Next.js 웹앱입니다.">Next.js app that collects 79K vehicle auction results from the Onbid public API into MySQL and estimates winning bids and how many rounds an item takes to sell.</p>
-        <p class="pdr" data-ko="문제: 공매 낙찰가와 회수 시점을 믿을 만하게 추정하기 → 과거 데이터로만 학습해 6개월씩 4번 검증, 최저입찰가 하한 적용, 회차를 이어 붙인 카플란-마이어 누적 낙찰 곡선, GitHub Actions로 하루 두 번 자동 수집·배포, Vitest 테스트 40개">Problem: estimating auction prices and time to sale you can trust → trained only on earlier data and tested on four 6-month windows, minimum-bid floor, Kaplan–Meier sale curves by round, collected and deployed twice a day by GitHub Actions, 40 Vitest tests</p>
-        <div class="big">20–22%<small data-ko="낙찰가 오차 중앙값 · 6개월×4번 검증">median price error · 4 walk-forward windows</small></div>
-        <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>MySQL</li></ul>
-      </a>
-      <a class="tile span-3" href="https://price-tracker-theta-umber.vercel.app" target="_blank" rel="noreferrer">
-        <span class="kicker" data-ko="웹 앱 &lt;span class=&quot;live&quot;&gt;● 운영 중&lt;/span&gt;">Web app <span class="live">● LIVE</span></span>
-        <h3>Price Tracker <span class="arrow">↗</span></h3>
-        <p data-ko="Supabase와 단일 HTML 프런트엔드로 만든 상품 가격 추적기로, Vercel에 배포했습니다.">Product price tracker on Supabase with a single-file HTML frontend, deployed on Vercel.</p>
-        <p class="pdr" data-ko="문제: 쇼핑몰마다 흩어진 가격 기록 → Supabase(RLS)에 기록하고 SVG 차트로 추이 표시 → 목표가에 도달하면 바로 표시">Problem: price checks scattered across stores → Logged to Supabase (RLS) with an inline SVG trend chart → Target-price hits flagged at a glance.</p>
-        <ul class="tags"><li>Supabase</li><li>JavaScript</li><li>Vercel</li></ul>
       </a>
       <a class="tile span-3" href="https://github.com/nopgae/nun" target="_blank" rel="noreferrer">
         <span class="kicker" data-ko="웹 앱">Web app</span>
@@ -518,6 +510,7 @@
   <section id="archive" aria-labelledby="archive-h">
     <div class="section-head"><h2 id="archive-h" data-ko="아카이브">Archive</h2><span class="idx">04</span></div>
     <ul class="archive">
+      <li><a href="https://github.com/nopgae/price-tracker" target="_blank" rel="noreferrer"><span class="t">Price Tracker</span><span class="m">Supabase · JavaScript</span><span class="d" data-ko="Supabase + 단일 HTML 상품 가격 추적기 (데모 종료)">Product price tracker on Supabase, single-file HTML (demo offline)</span></a></li>
       <li><a href="https://github.com/nopgae/chicago-crime-weather-analysis" target="_blank" rel="noreferrer"><span class="t">Chicago Crime × Weather</span><span class="m">SQLite · pandas</span><span class="d" data-ko="날씨와 범죄 패턴의 SQL 분석">SQL analysis of weather vs. crime patterns</span></a></li>
       <li><a href="https://github.com/nopgae/spot-robot-kinematics" target="_blank" rel="noreferrer"><span class="t">Spot Kinematics</span><span class="m">Python · Blender</span><span class="d" data-ko="Blender Spot 리그에 자세·IK 기능 추가">Pose &amp; IK extensions to a Blender Spot rig</span></a></li>
       <li><a href="https://github.com/nopgae/korean-weather-app" target="_blank" rel="noreferrer"><span class="t">Korean Weather API</span><span class="m">Python · REST</span><span class="d" data-ko="8개 도시 날씨 대시보드 + REST API">Weather dashboard + REST API for 8 cities</span></a></li>
