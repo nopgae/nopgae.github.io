@@ -1,5 +1,5 @@
 // Retrieval evaluation: does a passage from the right project, containing the answer, show up?
-// Compares three settings so each added step has to earn its place.
+// Compares four settings so each added step has to earn its place.
 // Run: node rag/eval.mjs            (prints the table, writes eval-results.json)
 //      node rag/eval.mjs --check    (exits 1 if the shipped setting falls below the floor)
 import { readFile, writeFile } from "node:fs/promises";
@@ -12,9 +12,10 @@ const set = await load("eval-set.json");
 const FLOOR = 0.9; // hit@3 of the shipped setting must stay at or above this
 
 const SETTINGS = [
-  ["words only", { bigrams: false, glossary: false }],
-  ["+ Korean character pairs", { bigrams: true, glossary: false }],
-  ["+ Korean→English glossary (shipped)", { bigrams: true, glossary: true }],
+  ["words only", { bigrams: false, glossary: false, tuned: false }],
+  ["+ Korean character pairs", { bigrams: true, glossary: false, tuned: false }],
+  ["+ Korean→English glossary", { bigrams: true, glossary: true, tuned: false }],
+  ["+ title counts twice, question verbs ignored (shipped)", { bigrams: true, glossary: true }],
 ];
 
 const rows = [], misses = [];
@@ -27,7 +28,7 @@ for (const [name, opts] of SETTINGS) {
     const rank = search(index, q, 5).findIndex((c) => re.test(c.url + " " + c.title) && has.test(c.text)) + 1; // 0 = not in top 5
     const lang = /[가-힣]/.test(q) ? "ko" : "en";
     agg.all.push(rank); agg[lang].push(rank);
-    if (opts.glossary && rank !== 1) misses.push({ q, rank });
+    if (opts.tuned !== false && rank !== 1) misses.push({ q, rank });
   }
   const score = (r) => ({
     n: r.length,

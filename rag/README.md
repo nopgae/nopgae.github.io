@@ -8,8 +8,8 @@ model is called, so a search costs nothing.
 | --- | --- |
 | `build-corpus.mjs` | Builds `corpus.json` from public text only: the project tiles on the page and the READMEs and method notes of the public repositories. |
 | `retrieve.js` | Tokenizer and BM25. The same file runs in the function and, on the GitHub Pages copy that has no server, in the browser. |
-| `eval-set.json` | 32 questions (17 Korean, 15 English), each with the project it should find and a pattern the passage must contain. |
-| `eval.mjs` | Scores three settings on those questions and writes `eval-results.json`. `--check` fails when the shipped setting falls below the floor; CI runs it on every push. |
+| `eval-set.json` | 44 questions (23 Korean, 21 English), each with the project it should find and a pattern the passage must contain. Every suggested question on the page is in the set. |
+| `eval.mjs` | Scores four settings on those questions and writes `eval-results.json`. `--check` fails when the shipped setting falls below the floor; CI runs it on every push. |
 | `verify.js` | For the optional answer step: keeps a model's sentence only if its quote appears in the passage it cites. |
 
 ```bash
@@ -24,12 +24,13 @@ node dev-server.mjs         # page + function on http://127.0.0.1:8740
 - **Korean character pairs** stayed: Korean attaches particles to nouns, so whole-word matching misses them.
 - **A Korean→English glossary** stayed: several READMEs are in English, and Korean questions about them found nothing without it.
 - **English→Korean glossary expansion** was removed: it pulled in Korean passages that did not contain the answer and lowered the score for English questions.
+- **A title or heading word counts twice, and the question's own verbs ("build", "use") are ignored** stayed: a small gain in first-place hits. Counting the title three times was no better.
 - **English suffix stripping** was tried and left out: the scores did not change.
 
 The current numbers are in `eval-results.json`, not here, so this file cannot go stale.
 
 ## Limits
 
-- I wrote both the questions and the labels, and the same 32 questions were used to choose the setting. Read the score as a regression check, not as a benchmark.
+- I wrote both the questions and the labels, and the same 44 questions were used to choose the setting. Read the score as a regression check, not as a benchmark.
 - BM25 matches words, not meaning. A question that shares no term with the passage (and is not in the glossary) will miss.
 - The answer step (`ANTHROPIC_API_KEY` set on the server) is tested with a stubbed model reply; it has not been run against the live API on the public site, where it is switched off.

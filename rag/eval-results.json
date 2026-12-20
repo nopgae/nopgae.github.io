@@ -1,70 +1,91 @@
 {
  "corpusBuilt": "2026-12-20",
- "passages": 132,
- "questions": 32,
+ "passages": 173,
+ "questions": 44,
  "floor": 0.9,
  "rows": [
   {
    "setting": "words only",
    "all": {
-    "n": 32,
-    "hit1": 0.656,
-    "hit3": 0.875,
-    "mrr": 0.774
+    "n": 44,
+    "hit1": 0.659,
+    "hit3": 0.841,
+    "mrr": 0.756
    },
    "ko": {
-    "n": 17,
-    "hit1": 0.647,
-    "hit3": 0.824,
-    "mrr": 0.752
+    "n": 23,
+    "hit1": 0.565,
+    "hit3": 0.783,
+    "mrr": 0.686
    },
    "en": {
-    "n": 15,
-    "hit1": 0.667,
-    "hit3": 0.933,
-    "mrr": 0.8
+    "n": 21,
+    "hit1": 0.762,
+    "hit3": 0.905,
+    "mrr": 0.833
    }
   },
   {
    "setting": "+ Korean character pairs",
    "all": {
-    "n": 32,
-    "hit1": 0.688,
-    "hit3": 0.906,
-    "mrr": 0.788
+    "n": 44,
+    "hit1": 0.75,
+    "hit3": 0.932,
+    "mrr": 0.834
    },
    "ko": {
-    "n": 17,
-    "hit1": 0.706,
-    "hit3": 0.882,
-    "mrr": 0.786
+    "n": 23,
+    "hit1": 0.739,
+    "hit3": 0.913,
+    "mrr": 0.813
    },
    "en": {
-    "n": 15,
-    "hit1": 0.667,
-    "hit3": 0.933,
-    "mrr": 0.789
+    "n": 21,
+    "hit1": 0.762,
+    "hit3": 0.952,
+    "mrr": 0.857
    }
   },
   {
-   "setting": "+ Korean→English glossary (shipped)",
+   "setting": "+ Korean→English glossary",
    "all": {
-    "n": 32,
-    "hit1": 0.781,
-    "hit3": 0.938,
-    "mrr": 0.849
+    "n": 44,
+    "hit1": 0.841,
+    "hit3": 0.955,
+    "mrr": 0.894
    },
    "ko": {
-    "n": 17,
-    "hit1": 0.882,
-    "hit3": 0.941,
-    "mrr": 0.902
+    "n": 23,
+    "hit1": 0.913,
+    "hit3": 0.957,
+    "mrr": 0.928
    },
    "en": {
-    "n": 15,
-    "hit1": 0.667,
-    "hit3": 0.933,
-    "mrr": 0.789
+    "n": 21,
+    "hit1": 0.762,
+    "hit3": 0.952,
+    "mrr": 0.857
+   }
+  },
+  {
+   "setting": "+ title counts twice, question verbs ignored (shipped)",
+   "all": {
+    "n": 44,
+    "hit1": 0.864,
+    "hit3": 0.955,
+    "mrr": 0.902
+   },
+   "ko": {
+    "n": 23,
+    "hit1": 0.913,
+    "hit3": 0.957,
+    "mrr": 0.928
+   },
+   "en": {
+    "n": 21,
+    "hit1": 0.81,
+    "hit3": 0.952,
+    "mrr": 0.873
    }
   }
  ],
@@ -75,7 +96,7 @@
   },
   {
    "q": "How is the auction price model validated?",
-   "rank": 2
+   "rank": 3
   },
   {
    "q": "공매 데이터는 얼마나 자주 수집하나요?",
@@ -84,10 +105,6 @@
   {
    "q": "What are the limits of the vehicle auction estimates?",
    "rank": 0
-  },
-  {
-   "q": "How does job-apply-agent check a cover letter against facts?",
-   "rank": 3
   },
   {
    "q": "Which subreddits were compared for sentiment?",

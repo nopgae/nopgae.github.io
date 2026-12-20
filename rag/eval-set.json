@@ -30,5 +30,17 @@
   {"q": "How is the Clueless ML API deployed?", "expect": "Clueless", "answer": "Azure VM"},
   {"q": "What did you do as a research assistant at Penn State?", "expect": "FeelReel", "answer": "MTurk"},
   {"q": "의료 진료기록 분류에서 어떤 모델이 더 좋았나요?", "expect": "Medical|의료", "answer": "로지스틱|logistic"},
-  {"q": "협동로봇 프로젝트에서 맡은 역할은 무엇인가요?", "expect": "Cobot|협동로봇", "answer": "통합|Integration"}
+  {"q": "협동로봇 프로젝트에서 맡은 역할은 무엇인가요?", "expect": "Cobot|협동로봇", "answer": "통합|Integration"},
+  {"q": "낙찰가 추정은 어떻게 검증했나요?", "expect": "used-car-compare", "answer": "오차|검증|중앙값|median"},
+  {"q": "What happens when the model says met without evidence?", "expect": "job-apply-agent", "answer": "downgrad|missing|미충족|내림"},
+  {"q": "모델이 근거 없이 충족이라고 답하면?", "expect": "job-apply-agent", "answer": "downgrad|missing|미충족|내림|내린"},
+  {"q": "Which MCP tools did you build?", "expect": "used-car-compare|starbucks-parking-finder", "answer": "find_parking|search_auctions|4 tools|도구 4개|four"},
+  {"q": "어떤 MCP 도구를 만들었나요?", "expect": "used-car-compare|starbucks-parking-finder", "answer": "find_parking|search_auctions|4 tools|도구 4개"},
+  {"q": "How do you catch an agent's mistakes?", "expect": "#orchestration", "answer": "audit|review"},
+  {"q": "에이전트의 실수는 어떻게 잡나요?", "expect": "#orchestration", "answer": "감사|검토"},
+  {"q": "How do you run several coding agents?", "expect": "#orchestration", "answer": "leader|session"},
+  {"q": "코딩 에이전트 여러 개를 어떻게 운영하나요?", "expect": "#orchestration", "answer": "리더|세션"},
+  {"q": "Why does the MCP server have four tools?", "expect": "used-car-compare", "answer": "도구 4개|four|4 tools|한 도구가 한 질문"},
+  {"q": "자소서 사실 검사기의 재현율은 얼마인가요?", "expect": "job-apply-agent", "answer": "0\\.72|21/29|21 of 29"},
+  {"q": "How are the vehicle auction estimates tested?", "expect": "used-car-compare", "answer": "tested on|windows|median"}
 ]

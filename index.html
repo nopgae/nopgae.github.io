@@ -496,11 +496,11 @@
         <h3 data-ko="제 작업에서 무엇이 궁금하신가요?">What do you want to know about my work?</h3>
         <p data-ko="제 프로젝트의 공개 문서(이 페이지, README, 방법 문서)를 검색합니다. 서버 함수가 BM25로 구절 순위를 매기고(한글은 두 글자 단위로 맞추고, 한글 질문에는 작은 용어집으로 영어 용어를 더함) 출처와 함께 돌려줍니다.">This searches the public write-ups of my projects: this page, the READMEs and the method notes. A serverless function ranks passages with BM25 (Korean matched on character pairs, and a small glossary adds the English term to a Korean question) and returns them with their sources.</p>
         <form role="search" autocomplete="off">
-          <input type="search" name="q" maxlength="200" aria-label="Question" enterkeyhint="search" placeholder="e.g. How is the auction price model validated?"/>
+          <input type="search" name="q" maxlength="200" aria-label="Question" enterkeyhint="search" placeholder="e.g. How are the vehicle auction estimates tested?"/>
           <button class="btn primary" type="submit" data-ko="찾기">Search</button>
         </form>
         <div class="suggest">
-          <button type="button" data-q-en="How is the auction price model validated?" data-q-ko="낙찰가 추정은 어떻게 검증했나요?" data-ko="낙찰가 추정은 어떻게 검증했나요?">How is the auction price model validated?</button>
+          <button type="button" data-q-en="How are the vehicle auction estimates tested?" data-q-ko="낙찰가 추정은 어떻게 검증했나요?" data-ko="낙찰가 추정은 어떻게 검증했나요?">How are the vehicle auction estimates tested?</button>
           <button type="button" data-q-en="What happens when the model says met without evidence?" data-q-ko="모델이 근거 없이 충족이라고 답하면?" data-ko="모델이 근거 없이 충족이라고 답하면?">What if the model says "met" without evidence?</button>
           <button type="button" data-q-en="Which MCP tools did you build?" data-q-ko="어떤 MCP 도구를 만들었나요?" data-ko="어떤 MCP 도구를 만들었나요?">Which MCP tools did you build?</button>
           <button type="button" data-q-en="How do you catch an agent's mistakes?" data-q-ko="에이전트의 실수는 어떻게 잡나요?" data-ko="에이전트의 실수는 어떻게 잡나요?">How do you catch an agent's mistakes?</button>
@@ -541,7 +541,7 @@
           <li><b data-ko="흐린 글씨는 지시가 아님">Ghost text is not an instruction</b><p style="margin:0;font-size:inherit" data-ko="터미널은 에이전트 입력창에 흐린 자동 제안을 띄웁니다. 한 번은 이것을 제가 친 글로 읽은 적이 있습니다. 지금은 읽기 전에 글자가 흐린지부터 확인하고, 제가 실제로 보낸 것만 승인으로 칩니다.">The terminal shows a greyed-out suggestion in an agent's input box. Once it was read as something I had typed. Now a session checks whether the text is dimmed before reading it, and only what I actually sent counts as approval.</p></li>
           <li><b data-ko="README 숫자가 어긋나지 않게">README numbers that cannot drift</b><p style="margin:0;font-size:inherit" data-ko="문서의 숫자는 손으로 옮겨 적던 것이었습니다. 지금은 &lt;a href=&quot;https://github.com/nopgae/used-car-compare/blob/main/docs/numbers.test.ts&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;테스트&lt;/a&gt;가 문서에 적힌 숫자를 읽어 평가 스크립트가 쓴 파일과 비교하므로, 낡은 숫자는 테스트에서 실패합니다.">Numbers in the docs used to be copied by hand. Now <a href="https://github.com/nopgae/used-car-compare/blob/main/docs/numbers.test.ts" target="_blank" rel="noreferrer">a test</a> reads the documented numbers and compares them with the file the evaluation writes, so a stale number fails the test run.</p></li>
         </ul>
-        <p class="pdr" style="margin-top:1rem" data-ko="각 세션은 터미널 탭(herdr) 하나에서 도는 Claude Code 에이전트이고, 점검과 감사는 예약된 프롬프트입니다. 세션 기록은 개인정보가 섞여 있어 공개하지 않습니다. 구조와 네 사례는 실제로 있었던 대로 적었습니다.">Each session is a Claude Code agent in its own terminal tab (herdr); check-ins and audits are scheduled prompts. The session logs stay private because they contain personal data. The structure and the four cases are described as they happened.</p>
+        <p class="pdr" style="margin-top:1rem" data-ko="각 세션은 터미널 탭(herdr) 하나에서 도는 Claude Code 에이전트이고, 점검과 감사는 예약된 프롬프트입니다. 세션 기록은 개인정보가 섞여 있어 공개하지 않고, 구조와 사례만 정리했습니다. 사후 분석 4건과 규칙 파일을 담은 긴 글은 &lt;a href=&quot;https://github.com/nopgae/agent-orchestration-casebook&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;agent-orchestration-casebook ↗&lt;/a&gt;에 있습니다.">Each session is a Claude Code agent in its own terminal tab (herdr); check-ins and audits are scheduled prompts. The session logs stay private because they contain personal data, so the structure and the cases are written up without them. The longer version, with four postmortems and the rule files, is the <a href="https://github.com/nopgae/agent-orchestration-casebook" target="_blank" rel="noreferrer">agent-orchestration-casebook ↗</a>.</p>
       </div>
 
       <div class="tile span-4" id="proof">
@@ -551,11 +551,12 @@
           <thead><tr><th data-ko="무엇을">What</th><th data-ko="어떻게">How</th><th data-ko="어디에">Where</th></tr></thead>
           <tbody>
             <tr><td data-ko="구조화 출력, 근거를 코드로 확인">Structured output, evidence checked in code</td><td data-ko="&quot;충족&quot;으로 표시한 요건은 사실 원장을 글자 그대로 인용해야 하고, 인용이 없으면 코드가 등급을 내립니다.">A requirement marked "met" must quote the fact ledger word for word; if the quote is not there, the code downgrades it.</td><td><a href="https://github.com/nopgae/job-apply-agent/blob/main/match.py" target="_blank" rel="noreferrer">job-apply-agent/match.py</a></td></tr>
-            <tr><td data-ko="MCP 서버">MCP servers</td><td data-ko="공매 데이터를 에이전트 도구 4개로(TypeScript SDK), 주차 검색을 도구 1개로(Python SDK) 만들어 Claude Code에 연결했습니다.">Auction data as four agent tools (TypeScript SDK) and a parking search tool (Python SDK), both connected to Claude Code.</td><td><a href="https://github.com/nopgae/used-car-compare/blob/main/mcp/server.ts" target="_blank" rel="noreferrer">used-car-compare/mcp/server.ts</a><br><a href="https://github.com/nopgae/starbucks-parking-finder/blob/main/mcp/server.py" target="_blank" rel="noreferrer">starbucks-parking-finder/mcp/server.py</a></td></tr>
+            <tr><td data-ko="검사기의 약점을 찾아낸 평가">An eval that found the checker's blind spot</td><td data-ko="정답을 붙인 문장 42개로 어떤 유형의 지어낸 내용을 가장 많이 놓치는지 찾았고, 고친 뒤 재현율이 0.52에서 0.72가 됐습니다. 0.70 아래면 CI가 실패합니다.">42 labelled sentences showed which kind of invented claim was missed most; fixing it took recall from 0.52 to 0.72, and CI now fails below 0.70.</td><td><a href="https://github.com/nopgae/job-apply-agent/blob/main/eval/RESULTS.md" target="_blank" rel="noreferrer">job-apply-agent/eval/RESULTS.md</a></td></tr>
+            <tr><td data-ko="MCP 서버">MCP servers</td><td data-ko="공매 데이터를 에이전트 도구 4개로(TypeScript SDK), 주차 검색을 도구 1개로(Python SDK) 만들어 Claude Code에 연결했습니다.">Auction data as four agent tools (TypeScript SDK) and a parking search tool (Python SDK), both connected to Claude Code.</td><td><a href="https://github.com/nopgae/used-car-compare/blob/main/mcp/server.ts" target="_blank" rel="noreferrer">used-car-compare/mcp/server.ts</a><br><a href="https://github.com/nopgae/used-car-compare/blob/main/docs/MCP.md" target="_blank" rel="noreferrer" data-ko="도구를 4개로 나눈 이유">why four tools</a><br><a href="https://github.com/nopgae/starbucks-parking-finder/blob/main/mcp/server.py" target="_blank" rel="noreferrer">starbucks-parking-finder/mcp/server.py</a></td></tr>
             <tr><td data-ko="Agent Skill">Agent Skills</td><td data-ko="데이터와 검색 스크립트, 사용 지침을 묶어 AI가 원문을 근거로 답하게 했습니다.">Data, a search script and instructions packaged so an assistant answers from the original notes.</td><td><a href="https://github.com/nopgae/used-car-compare/blob/main/skills/onbid-auction/SKILL.md" target="_blank" rel="noreferrer">onbid-auction/SKILL.md</a><br><a href="https://github.com/nopgae/starbucks-parking-finder/blob/main/skills/starbucks-parking/SKILL.md" target="_blank" rel="noreferrer">starbucks-parking/SKILL.md</a></td></tr>
-            <tr><td data-ko="검색 + CI를 막는 평가">Retrieval with an eval that gates CI</td><td data-ko="이 페이지의 검색입니다. 정답을 붙인 질문 32개로 세 가지 설정을 비교하고, 빌드가 넘어야 하는 하한을 둡니다.">The search on this page: 32 labelled questions, three settings compared, and a floor the build must stay above.</td><td><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/eval.mjs" target="_blank" rel="noreferrer">rag/eval.mjs</a><br><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/retrieve.js" target="_blank" rel="noreferrer">rag/retrieve.js</a></td></tr>
+            <tr><td data-ko="검색 + CI를 막는 평가">Retrieval with an eval that gates CI</td><td data-ko="이 페이지의 검색입니다. 정답을 붙인 질문 44개로 네 가지 설정을 비교하고, 빌드가 넘어야 하는 하한을 둡니다.">The search on this page: 44 labelled questions, four settings compared, and a floor the build must stay above.</td><td><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/eval.mjs" target="_blank" rel="noreferrer">rag/eval.mjs</a><br><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/retrieve.js" target="_blank" rel="noreferrer">rag/retrieve.js</a></td></tr>
             <tr><td data-ko="인용해야 하는 생성 답변">Generated answers that must quote</td><td data-ko="모델이 쓴 문장은 인용이 해당 구절에 실제로 있을 때만 남깁니다.">A sentence from the model is kept only if its quote is found in the passage it cites.</td><td><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/verify.js" target="_blank" rel="noreferrer">rag/verify.js</a><br><a href="https://github.com/nopgae/nopgae.github.io/blob/main/api/ask.js" target="_blank" rel="noreferrer">api/ask.js</a></td></tr>
-            <tr><td data-ko="코딩 에이전트 여러 개를 한 팀으로">Several coding agents as one team</td><td data-ko="Claude Code 세션들을 리더, 작업자, 검토 단계, 예약된 점검, 읽기 전용 감사로 나눠 운영합니다.">Claude Code sessions with a leader, workers, a review gate, scheduled check-ins and a read-only audit.</td><td><a href="#orchestration" data-ko="↑ 위 타일">↑ the tile above</a></td></tr>
+            <tr><td data-ko="코딩 에이전트 여러 개를 한 팀으로">Several coding agents as one team</td><td data-ko="Claude Code 세션들을 리더, 작업자, 검토 단계, 예약된 점검, 읽기 전용 감사로 나눠 운영합니다.">Claude Code sessions with a leader, workers, a review gate, scheduled check-ins and a read-only audit.</td><td><a href="https://github.com/nopgae/agent-orchestration-casebook" target="_blank" rel="noreferrer">agent-orchestration-casebook</a><br><a href="#orchestration" data-ko="↑ 위 타일">↑ the tile above</a></td></tr>
             <tr><td data-ko="비전·언어 모델">Vision-language model</td><td data-ko="LLaVA 7B로 게시물의 감정을 일으킨 이미지 요소를 찾습니다.">LLaVA 7B finds which part of an image triggered the emotion in a post.</td><td><a href="https://github.com/nopgae/feelreel-mini" target="_blank" rel="noreferrer">feelreel-mini</a></td></tr>
             <tr><td data-ko="AI가 쓴 코드는 테스트 뒤에 반영">Tests before AI-written code is merged</td><td data-ko="Claude Code와 함께 쓴 코드는 직접 실행하고 테스트한 뒤에만 반영합니다. 공매 앱의 Vitest 테스트는 68개입니다.">Code written with Claude Code is run and tested before it goes in; the auction app has 68 Vitest tests.</td><td><a href="https://github.com/nopgae/used-car-compare#readme" target="_blank" rel="noreferrer">used-car-compare</a></td></tr>
           </tbody>
@@ -584,7 +585,8 @@
         <h3>job-apply-agent <span class="arrow">↗</span></h3>
         <p data-ko="다섯 곳에서 채용 공고를 모으고 Claude의 구조화 출력으로 공고의 자격요건을 경험 목록과 대조합니다. 지원서 입력은 Claude Code가 브라우저를 조작해 채우고, 제출 전에 건별로 검토 단계를 거칩니다.">Collects postings from five Korean job sites and matches each requirement against a list of verified experience with Claude structured output. Claude Code fills application forms in the browser, and each one goes through a review step before it is submitted.</p>
         <p class="pdr" data-ko="문제: 근거 없이 &quot;충족&quot;이라고 답하는 모델 → 인용한 근거 문장이 경험 목록에 없으면 코드에서 &quot;미충족&quot;으로 바꿈">Problem: a model answering &quot;met&quot; without evidence → a &quot;met&quot; whose quoted evidence is not in the list is downgraded to unmet in code</p>
-        <ul class="tags"><li>Python</li><li>Claude API</li></ul>
+        <p class="pdr" data-ko="평가: 두 번째 검사기는 초안을 읽고 경험 목록에 없는 숫자와 도구를 잡습니다. 가상 인물의 문장 42개(Claude Code와 함께 작성)에서 지어낸 내용 29개 중 15개를 잡았습니다. 가장 많이 놓친 유형은 목록에 없는 도구였고(7개 중 0개), 검사를 하나 더한 뒤에는 29개 중 21개를 잡고 바른 문장 13개 중 1개를 잘못 잡습니다. 재현율이 0.70 아래로 내려가면 CI가 실패합니다.">Eval: a second checker reads a draft and flags numbers and tools that are not in the experience list. On 42 labelled sentences for a made-up person (written with Claude Code) it caught 15 of 29 invented claims. The most-missed kind was a tool that is not in the list (0 of 7 caught); after one added check it catches 21 of 29, with 1 false alarm in 13 correct sentences. CI fails below 0.70 recall.</p>
+        <ul class="tags"><li>Python</li><li>Claude API</li><li>Eval</li><li>GitHub Actions</li></ul>
       </a>
     </div>
   </section>
@@ -787,7 +789,7 @@
     });
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     document.title = META[lang].title;
-    document.querySelector(".ask input").placeholder = lang === "ko" ? "예: 낙찰가 추정은 어떻게 검증했나요?" : "e.g. How is the auction price model validated?";
+    document.querySelector(".ask input").placeholder = lang === "ko" ? "예: 낙찰가 추정은 어떻게 검증했나요?" : "e.g. How are the vehicle auction estimates tested?";
     document.querySelector('meta[name="description"]').content = META[lang].desc;
     try { localStorage.setItem("lang", lang); } catch {}
   };
@@ -840,10 +842,10 @@
     el.href = href;
   };
   const drop = (id) => document.getElementById(id).remove();
-  getJSON("https://api.github.com/users/nopgae/events/public?per_page=30", 10).then((events) => {
-    const push = events.find((e) => e.type === "PushEvent");
-    if (!push) return drop("live-push");
-    chip("live-push", `<span class="dot"></span>${t("latest push", "최근 push")} <b>${esc(push.repo.name.split("/")[1])}</b> ${ago(push.created_at)}`, `https://github.com/${esc(push.repo.name)}/commits`);
+  // The events feed lags by hours; the repository list sorted by push time does not
+  getJSON("https://api.github.com/users/nopgae/repos?sort=pushed&per_page=1", 10).then(([repo]) => {
+    if (!repo) return drop("live-push");
+    chip("live-push", `<span class="dot"></span>${t("latest push", "최근 push")} <b>${esc(repo.name)}</b> ${ago(repo.pushed_at)}`, `${repo.html_url}/commits`);
   }).catch(() => drop("live-push"));
   getJSON("https://api.github.com/repos/nopgae/used-car-compare/actions/runs?per_page=1", 10).then(({ workflow_runs: [run] }) => {
     if (!run) return drop("live-run");
@@ -936,7 +938,7 @@
   });
 
   // Eval numbers are read from the file the eval script writes, so the page cannot disagree with the repo
-  const SETTING_KO = ["단어만", "+ 한글 두 글자 단위", "+ 한→영 용어집 (적용 중)"];
+  const SETTING_KO = ["단어만", "+ 한글 두 글자 단위", "+ 한→영 용어집", "+ 제목 2배, 질문 동사 제외 (적용 중)"];
   getJSON("rag/eval-results.json").then((ev) => {
     const pct = (x) => Math.round(x * 100) + "%";
     const shipped = ev.rows.at(-1).all, base = ev.rows[0].all;
