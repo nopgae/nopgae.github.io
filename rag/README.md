@@ -26,11 +26,13 @@ node dev-server.mjs         # page + function on http://127.0.0.1:8740
 - **English→Korean glossary expansion** was removed: it pulled in Korean passages that did not contain the answer and lowered the score for English questions.
 - **Counting title words twice and ignoring the question's own verbs ("build", "use")** was added and then removed: it moved two questions up on one version of the corpus, and after three documents were added the gain was gone (one question ranked lower). A change that only helps one snapshot is not kept.
 - **English suffix stripping** was tried and left out: the scores did not change.
+- **Three more documents were tried and left out** (2026-12-21). Adding the plugin marketplace README took hit@3 from 0.956 to 0.911 on the same 45 questions, and to 0.894, under the floor, once two questions about installing it were added: its short intro outranked better passages for unrelated questions, and the install commands sit in a code block that the corpus drops. Adding the auction app's two eval write-ups on top lowered hit@1 further (0.844 → 0.822): they are tables of test questions, and they came up first for questions they do not answer. That project excludes one of them from its own doc search for the same reason. Keeping code blocks (all, or only short ones) and indexing the page's proof table row by row were each measured and none recovered the loss, so the corpus is unchanged and plugin questions are a known gap.
 
 The current numbers are in `eval-results.json`, not here, so this file cannot go stale.
 
 ## Limits
 
 - I wrote both the questions and the labels, and the same 45 questions were used to choose the setting. Read the score as a regression check, not as a benchmark.
+- The score moves when the source documents change. With no change to the search, hit@1 went from 0.867 to 0.844 after the documents it indexes were rewritten.
 - BM25 matches words, not meaning. A question that shares no term with the passage (and is not in the glossary) will miss.
 - The answer step (`ANTHROPIC_API_KEY` set on the server) is tested with a stubbed model reply; it has not been run against the live API on the public site, where it is switched off.
