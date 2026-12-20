@@ -369,6 +369,7 @@
   .evalt th, .evalt td { padding: 0.45rem 0.5rem 0.45rem 0; border-top: 1px solid var(--border); text-align: right; font-weight: 400; }
   .evalt th:first-child, .evalt td:first-child { text-align: left; color: var(--fg); }
   .evalt thead th { border-top: 0; color: var(--faint); }
+  .evalt thead th, .evalt td:not(:first-child) { white-space: nowrap; }
   .evalt tr.shipped td { color: var(--accent); }
   @media (min-width: 720px) {
     .flow { grid-template-columns: repeat(4, 1fr); }
@@ -890,7 +891,8 @@
     const at = text.search(re);
     const from = Math.max(0, (at < 0 ? 0 : at) - 90);
     const cut = (from ? "… " : "") + text.slice(from, from + 330) + (from + 330 < text.length ? " …" : "");
-    return esc(cut).replace(re, "<mark>$1</mark>");
+    // split() with a capture group puts the matches at odd positions; escape each piece on its own
+    return cut.split(re).map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join("");
   };
   const render = (q, data, ms) => {
     const cards = [];
