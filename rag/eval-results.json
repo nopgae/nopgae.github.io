@@ -1,16 +1,16 @@
 {
  "corpusBuilt": "2026-12-20",
  "passages": 173,
- "questions": 44,
+ "questions": 45,
  "floor": 0.9,
  "rows": [
   {
    "setting": "words only",
    "all": {
-    "n": 44,
-    "hit1": 0.659,
-    "hit3": 0.841,
-    "mrr": 0.756
+    "n": 45,
+    "hit1": 0.667,
+    "hit3": 0.844,
+    "mrr": 0.762
    },
    "ko": {
     "n": 23,
@@ -19,19 +19,19 @@
     "mrr": 0.686
    },
    "en": {
-    "n": 21,
-    "hit1": 0.762,
-    "hit3": 0.905,
-    "mrr": 0.833
+    "n": 22,
+    "hit1": 0.773,
+    "hit3": 0.909,
+    "mrr": 0.841
    }
   },
   {
    "setting": "+ Korean character pairs",
    "all": {
-    "n": 44,
-    "hit1": 0.773,
-    "hit3": 0.932,
-    "mrr": 0.845
+    "n": 45,
+    "hit1": 0.778,
+    "hit3": 0.933,
+    "mrr": 0.849
    },
    "ko": {
     "n": 23,
@@ -40,19 +40,19 @@
     "mrr": 0.813
    },
    "en": {
-    "n": 21,
-    "hit1": 0.81,
-    "hit3": 0.952,
-    "mrr": 0.881
+    "n": 22,
+    "hit1": 0.818,
+    "hit3": 0.955,
+    "mrr": 0.886
    }
   },
   {
-   "setting": "+ Korean→English glossary",
+   "setting": "+ Korean→English glossary (shipped)",
    "all": {
-    "n": 44,
-    "hit1": 0.864,
-    "hit3": 0.955,
-    "mrr": 0.905
+    "n": 45,
+    "hit1": 0.867,
+    "hit3": 0.956,
+    "mrr": 0.907
    },
    "ko": {
     "n": 23,
@@ -61,31 +61,10 @@
     "mrr": 0.928
    },
    "en": {
-    "n": 21,
-    "hit1": 0.81,
-    "hit3": 0.952,
-    "mrr": 0.881
-   }
-  },
-  {
-   "setting": "+ title counts twice, question verbs ignored (shipped)",
-   "all": {
-    "n": 44,
-    "hit1": 0.864,
+    "n": 22,
+    "hit1": 0.818,
     "hit3": 0.955,
-    "mrr": 0.902
-   },
-   "ko": {
-    "n": 23,
-    "hit1": 0.913,
-    "hit3": 0.957,
-    "mrr": 0.928
-   },
-   "en": {
-    "n": 21,
-    "hit1": 0.81,
-    "hit3": 0.952,
-    "mrr": 0.873
+    "mrr": 0.886
    }
   }
  ],
@@ -96,7 +75,7 @@
   },
   {
    "q": "How is the auction price model validated?",
-   "rank": 3
+   "rank": 2
   },
   {
    "q": "공매 데이터는 얼마나 자주 수집하나요?",

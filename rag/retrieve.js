@@ -6,9 +6,6 @@
 
   const STOP = new Set(("a an and are as at be by did do does for from how i in is it its me my of on or that the this to was what when where which who why with you your").split(" "));
 
-  // Verbs of the question itself ("which tools did you build?"); as search terms they only match build instructions
-  const ASKING = new Set("build built make made use used using can could would about tell show have has".split(" "));
-
   // A Korean question about an English README: add the English term.
   // The other direction (English question, Korean term added) lowered the eval score, so it is not done.
   // Keys are matched as substrings of the query.
@@ -49,12 +46,9 @@
   function buildIndex(chunks, opts) {
     const docs = chunks.map((c) => {
       const tf = new Map();
-      const head = tokenize(c.title + " " + c.heading, opts), body = tokenize(c.text, opts);
-      // A word in the title or heading counts twice (the eval's choice; 3 was no better)
-      const w = opts && opts.tuned === false ? 1 : 2;
-      for (const t of body) tf.set(t, (tf.get(t) || 0) + 1);
-      for (const t of head) tf.set(t, (tf.get(t) || 0) + w);
-      return { tf, len: head.length + body.length };
+      const toks = tokenize(c.title + " " + c.heading + " " + c.text, opts);
+      for (const t of toks) tf.set(t, (tf.get(t) || 0) + 1);
+      return { tf, len: toks.length };
     });
     const df = new Map();
     for (const d of docs) for (const t of d.tf.keys()) df.set(t, (df.get(t) || 0) + 1);
@@ -67,7 +61,7 @@
     const N = docs.length, k1 = 1.2, b = 0.75;
     let text = query;
     if (opts.glossary !== false) text += " " + expand(query);
-    const terms = [...new Set(tokenize(text, opts))].filter((t) => opts.tuned === false || !ASKING.has(t));
+    const terms = [...new Set(tokenize(text, opts))];
     const scored = [];
     docs.forEach((d, i) => {
       let s = 0;

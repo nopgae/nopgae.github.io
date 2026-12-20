@@ -42,5 +42,6 @@
   {"q": "코딩 에이전트 여러 개를 어떻게 운영하나요?", "expect": "#orchestration", "answer": "리더|세션"},
   {"q": "Why does the MCP server have four tools?", "expect": "used-car-compare", "answer": "도구 4개|four|4 tools|한 도구가 한 질문"},
   {"q": "자소서 사실 검사기의 재현율은 얼마인가요?", "expect": "job-apply-agent", "answer": "0\\.72|21/29|21 of 29"},
-  {"q": "How are the vehicle auction estimates tested?", "expect": "used-car-compare", "answer": "tested on|windows|median"}
+  {"q": "How are the vehicle auction estimates tested?", "expect": "used-car-compare", "answer": "tested on|windows|median"},
+  {"q": "MCP servers and Agent Skills", "expect": "used-car-compare|starbucks-parking-finder|#ask-tile", "answer": "도구 4개|4 tools|find_parking|MCP 서버|two read-only tools"}
 ]
