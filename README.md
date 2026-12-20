@@ -1,7 +1,37 @@
-# nopgae.github.io
+# jonginchoi.vercel.app
 
-Personal landing page hosted via GitHub Pages at [nopgae.github.io](https://nopgae.github.io). A single static `index.html` linking out to featured projects.
+[![ci](https://github.com/nopgae/nopgae.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/nopgae/nopgae.github.io/actions/workflows/ci.yml)
 
-## Updating
+My portfolio: one hand-written `index.html` (no framework, no build step), one serverless function, and a small retrieval system with its own eval. Served by Vercel at [jonginchoi.vercel.app](https://jonginchoi.vercel.app); GitHub Pages serves a copy at [nopgae.github.io](https://nopgae.github.io).
 
-Edit `index.html` directly — no build step or dependencies. Changes on the default branch publish automatically via GitHub Pages.
+## What is in here
+
+| Path | What it does |
+| --- | --- |
+| `index.html` | The page, in English and Korean. Status chips read the GitHub API and the auction site's data at load. |
+| `api/ask.js` | `GET /api/ask?q=…` returns the passages that best match a question. No model call by default. |
+| `rag/` | Corpus builder, BM25 ranking, the labelled questions and the eval. Details: [rag/README.md](rag/README.md). |
+| `test/` | Unit tests for the tokenizer, the glossary, the quote check and the function. |
+| `.github/workflows/ci.yml` | Runs the tests and fails the push if the retrieval score drops below the floor or the published numbers do not match the corpus. |
+| `dev-server.mjs` | Local preview of the page and the function. |
+
+## How the search works
+
+1. `rag/build-corpus.mjs` cuts the public write-ups (this page, the READMEs and method notes of my public repositories) into passages.
+2. `api/ask.js` ranks them with BM25 (`rag/retrieve.js`) and returns the top four with links to the source.
+3. The GitHub Pages copy has no server, so the browser loads the same `rag/retrieve.js` and ranks there.
+4. Optional, off on the public site: with `ANTHROPIC_API_KEY` set, the function asks Claude for an answer in which every sentence quotes a passage, and `rag/verify.js` drops any sentence whose quote is not in that passage.
+
+The eval numbers shown on the page are read from `rag/eval-results.json`, which `rag/eval.mjs` writes and CI re-checks.
+
+## Run it
+
+```bash
+node dev-server.mjs          # http://127.0.0.1:8740
+node --test test/*.test.mjs
+node rag/eval.mjs
+```
+
+Node 22 or later. No dependencies to install.
+
+Written with Claude Code. I run the tests and check each change in the browser before it is pushed.
