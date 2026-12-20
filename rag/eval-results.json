@@ -1,6 +1,6 @@
 {
  "corpusBuilt": "2026-12-20",
- "passages": 173,
+ "passages": 176,
  "questions": 45,
  "floor": 0.9,
  "rows": [
@@ -29,21 +29,21 @@
    "setting": "+ Korean character pairs",
    "all": {
     "n": 45,
-    "hit1": 0.778,
+    "hit1": 0.756,
     "hit3": 0.933,
-    "mrr": 0.849
+    "mrr": 0.834
    },
    "ko": {
     "n": 23,
-    "hit1": 0.739,
+    "hit1": 0.696,
     "hit3": 0.913,
-    "mrr": 0.813
+    "mrr": 0.791
    },
    "en": {
     "n": 22,
     "hit1": 0.818,
     "hit3": 0.955,
-    "mrr": 0.886
+    "mrr": 0.879
    }
   },
   {
@@ -52,7 +52,7 @@
     "n": 45,
     "hit1": 0.867,
     "hit3": 0.956,
-    "mrr": 0.907
+    "mrr": 0.904
    },
    "ko": {
     "n": 23,
@@ -64,7 +64,7 @@
     "n": 22,
     "hit1": 0.818,
     "hit3": 0.955,
-    "mrr": 0.886
+    "mrr": 0.879
    }
   }
  ],
@@ -75,7 +75,7 @@
   },
   {
    "q": "How is the auction price model validated?",
-   "rank": 2
+   "rank": 3
   },
   {
    "q": "공매 데이터는 얼마나 자주 수집하나요?",

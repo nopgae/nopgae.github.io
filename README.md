@@ -31,7 +31,7 @@ The eval numbers shown on the page are read from `rag/eval-results.json`, which 
 claude mcp add --transport http jongin-portfolio https://jonginchoi.vercel.app/api/mcp
 ```
 
-Tools: `search_portfolio(query, limit?)` returns passages with their source URLs; `list_projects()` lists what is covered. The server keeps no session and calls no model. It was checked with the client from the official TypeScript SDK (`@modelcontextprotocol/sdk`): connect, list tools, call both tools, and a call with a missing argument, which comes back as a tool error the model can read.
+Tools: `search_portfolio(query, limit?)` returns passages with their source URLs; `list_projects()` lists what is covered. The server keeps no session and calls no model. It was checked with the client from the official TypeScript SDK (`@modelcontextprotocol/sdk`): connect, list tools, call both tools, and a call with a missing argument, which comes back as a tool error the model can read. Claude Code, pointed at the server with `--mcp-config`, answered a question about the projects from the returned passages and cited their URLs (one run, 2026-12-21).
 
 ## Run it
 
