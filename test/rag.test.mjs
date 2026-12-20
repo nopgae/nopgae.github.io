@@ -81,3 +81,52 @@ test("with a key, a made-up quote from the model is dropped before it reaches th
     assert.equal(json.dropped, 1);
   } finally { globalThis.fetch = realFetch; delete process.env.ANTHROPIC_API_KEY; }
 });
+
+// ---- the portfolio as an MCP server (api/mcp.js)
+const mcp = require("../api/mcp.js");
+const rpc = (method, params, id = 1) => mcp.handle({ jsonrpc: "2.0", id, method, params });
+
+test("mcp: initialize answers in a version it supports and offers tools", () => {
+  assert.equal(rpc("initialize", { protocolVersion: "2025-03-26" }).result.protocolVersion, "2025-03-26");
+  const r = rpc("initialize", { protocolVersion: "2099-01-01" }).result;
+  assert.equal(r.protocolVersion, "2025-06-18");
+  assert.ok(r.capabilities.tools);
+});
+
+test("mcp: a notification gets no reply, an unknown method gets -32601", () => {
+  assert.equal(mcp.handle({ jsonrpc: "2.0", method: "notifications/initialized" }), undefined);
+  assert.equal(rpc("resources/list").error.code, -32601);
+});
+
+test("mcp: search_portfolio returns passages with their source URL", () => {
+  const names = rpc("tools/list").result.tools.map((t) => t.name);
+  assert.deepEqual(names, ["search_portfolio", "list_projects"]);
+  const out = rpc("tools/call", { name: "search_portfolio", arguments: { query: "스타벅스 주차 MCP 도구", limit: 2 } }).result;
+  assert.ok(!out.isError);
+  assert.match(out.content[0].text, /starbucks-parking-finder/);
+  assert.match(out.content[0].text, /^\[1\] /);
+  assert.ok(!/^\[3\] /m.test(out.content[0].text));
+});
+
+test("mcp: a missing query is a tool error the model can fix, an unknown tool is a protocol error", () => {
+  const bad = rpc("tools/call", { name: "search_portfolio", arguments: {} }).result;
+  assert.equal(bad.isError, true);
+  assert.match(bad.content[0].text, /query is required/);
+  assert.equal(rpc("tools/call", { name: "nope" }).error.code, -32602);
+});
+
+test("mcp: over HTTP, GET is 405 and a notification is 202 with no body", async () => {
+  const call = async (method, body) => {
+    const res = { headers: {}, statusCode: 200, setHeader(k, v) { this.headers[k] = v; }, end(b) { this.body = b; } };
+    await mcp({ method, body }, res);
+    return res;
+  };
+  assert.equal((await call("GET")).statusCode, 405);
+  const note = await call("POST", JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }));
+  assert.equal(note.statusCode, 202);
+  assert.equal(note.body, undefined);
+  assert.equal((await call("POST", "{not json")).statusCode, 400);
+  const list = JSON.parse((await call("POST", { jsonrpc: "2.0", id: 7, method: "tools/call", params: { name: "list_projects" } })).body);
+  assert.equal(list.id, 7);
+  assert.match(list.result.content[0].text, /job-apply-agent/);
+});
