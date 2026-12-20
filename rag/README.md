@@ -33,6 +33,6 @@ The current numbers are in `eval-results.json`, not here, so this file cannot go
 ## Limits
 
 - I wrote both the questions and the labels, and the same 45 questions were used to choose the setting. Read the score as a regression check, not as a benchmark.
-- The score moves when the source documents change. With no change to the search, hit@1 went from 0.867 to 0.844 after the documents it indexes were rewritten.
+- The score moves when the source documents change. With no change to the search, hit@1 went from 0.867 to 0.80 over one night in which several of the READMEs it indexes were rewritten (hit@3 stayed at 0.956).
 - BM25 matches words, not meaning. A question that shares no term with the passage (and is not in the glossary) will miss.
 - The answer step (`ANTHROPIC_API_KEY` set on the server) is tested with a stubbed model reply; it has not been run against the live API on the public site, where it is switched off.

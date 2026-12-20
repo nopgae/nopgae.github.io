@@ -1,6 +1,6 @@
 {
  "corpusBuilt": "2026-12-20",
- "passages": 183,
+ "passages": 184,
  "questions": 45,
  "floor": 0.9,
  "rows": [
@@ -29,9 +29,9 @@
    "setting": "+ Korean character pairs",
    "all": {
     "n": 45,
-    "hit1": 0.733,
+    "hit1": 0.711,
     "hit3": 0.933,
-    "mrr": 0.823
+    "mrr": 0.812
    },
    "ko": {
     "n": 23,
@@ -41,30 +41,30 @@
    },
    "en": {
     "n": 22,
-    "hit1": 0.818,
+    "hit1": 0.773,
     "hit3": 0.955,
-    "mrr": 0.879
+    "mrr": 0.856
    }
   },
   {
    "setting": "+ Korean→English glossary (shipped)",
    "all": {
     "n": 45,
-    "hit1": 0.844,
+    "hit1": 0.8,
     "hit3": 0.956,
-    "mrr": 0.893
+    "mrr": 0.87
    },
    "ko": {
     "n": 23,
-    "hit1": 0.87,
+    "hit1": 0.826,
     "hit3": 0.957,
-    "mrr": 0.906
+    "mrr": 0.884
    },
    "en": {
     "n": 22,
-    "hit1": 0.818,
+    "hit1": 0.773,
     "hit3": 0.955,
-    "mrr": 0.879
+    "mrr": 0.856
    }
   }
  ],
@@ -72,6 +72,14 @@
   {
    "q": "스타벅스 주차 정보는 어떻게 모았나요?",
    "rank": 3
+  },
+  {
+   "q": "무료 주차 2시간 되는 매장을 어떻게 찾나요?",
+   "rank": 2
+  },
+  {
+   "q": "How many Starbucks stores have a parking note?",
+   "rank": 2
   },
   {
    "q": "How is the auction price model validated?",
