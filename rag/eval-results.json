@@ -1,0 +1,101 @@
+{
+ "corpusBuilt": "2026-12-20",
+ "passages": 132,
+ "questions": 32,
+ "floor": 0.9,
+ "rows": [
+  {
+   "setting": "words only",
+   "all": {
+    "n": 32,
+    "hit1": 0.656,
+    "hit3": 0.875,
+    "mrr": 0.774
+   },
+   "ko": {
+    "n": 17,
+    "hit1": 0.647,
+    "hit3": 0.824,
+    "mrr": 0.752
+   },
+   "en": {
+    "n": 15,
+    "hit1": 0.667,
+    "hit3": 0.933,
+    "mrr": 0.8
+   }
+  },
+  {
+   "setting": "+ Korean character pairs",
+   "all": {
+    "n": 32,
+    "hit1": 0.688,
+    "hit3": 0.906,
+    "mrr": 0.788
+   },
+   "ko": {
+    "n": 17,
+    "hit1": 0.706,
+    "hit3": 0.882,
+    "mrr": 0.786
+   },
+   "en": {
+    "n": 15,
+    "hit1": 0.667,
+    "hit3": 0.933,
+    "mrr": 0.789
+   }
+  },
+  {
+   "setting": "+ Korean→English glossary (shipped)",
+   "all": {
+    "n": 32,
+    "hit1": 0.781,
+    "hit3": 0.938,
+    "mrr": 0.849
+   },
+   "ko": {
+    "n": 17,
+    "hit1": 0.882,
+    "hit3": 0.941,
+    "mrr": 0.902
+   },
+   "en": {
+    "n": 15,
+    "hit1": 0.667,
+    "hit3": 0.933,
+    "mrr": 0.789
+   }
+  }
+ ],
+ "misses": [
+  {
+   "q": "스타벅스 주차 정보는 어떻게 모았나요?",
+   "rank": 3
+  },
+  {
+   "q": "How is the auction price model validated?",
+   "rank": 2
+  },
+  {
+   "q": "공매 데이터는 얼마나 자주 수집하나요?",
+   "rank": 0
+  },
+  {
+   "q": "What are the limits of the vehicle auction estimates?",
+   "rank": 0
+  },
+  {
+   "q": "How does job-apply-agent check a cover letter against facts?",
+   "rank": 3
+  },
+  {
+   "q": "Which subreddits were compared for sentiment?",
+   "rank": 2
+  },
+  {
+   "q": "What did you do as a research assistant at Penn State?",
+   "rank": 2
+  }
+ ]
+}

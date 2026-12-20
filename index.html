@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Jongin Choi — AI Engineer</title>
-<meta name="description" content="Jongin Choi — AI engineer in Seoul. LLM tools, ML, and automation projects."/>
+<title>Jongin Choi — AI Agent Engineer</title>
+<meta name="description" content="Jongin Choi — AI agent engineer in Seoul. Agents and LLM tools backed by evidence checks, evals and tests."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"/>
@@ -67,7 +67,7 @@
     background: var(--accent); color: var(--bg);
     font-family: var(--mono); font-weight: 500; font-size: 0.85rem;
   }
-  .topbar nav { display: flex; align-items: center; gap: 1.5rem; font-size: 0.88rem; }
+  .topbar nav { display: flex; align-items: center; gap: 1.15rem; font-size: 0.88rem; }
   .topbar nav a.link { display: none; color: var(--muted); transition: color 0.15s; }
   .topbar nav a.link:hover, .topbar nav a.link.active { color: var(--heading); }
 
@@ -266,6 +266,117 @@
     .span-4 { grid-column: span 6; }
   }
 
+
+  /* Live strip under the hero: values come from the GitHub API and the auction app at page load */
+  .livebar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; min-height: 1.9rem; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--tile);
+    font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  a.chip:hover { border-color: var(--faint); color: var(--fg); }
+  .chip b { color: var(--heading); font-weight: 500; }
+  .chip .dot { flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .chip .dot.bad { background: #f87171; }
+  .chip.skeleton {
+    width: 12rem; height: 1.9rem; color: transparent;
+    background: linear-gradient(90deg, var(--tile), var(--tile-2), var(--tile)); background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  /* Ask */
+  .ask form { display: flex; gap: 0.6rem; margin-top: 1rem; }
+  .ask input {
+    flex: 1; min-width: 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--bg); color: var(--heading);
+    font: inherit; font-size: 1rem;
+  }
+  .ask input::placeholder { color: var(--faint); }
+  .ask input:focus-visible, .steps button:focus-visible, .suggest button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ask form .btn { cursor: pointer; font-family: inherit; }
+  .suggest { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+  .suggest button {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border); border-radius: 999px; background: none;
+    font: inherit; font-size: 0.82rem; color: var(--muted); cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .suggest button:hover { border-color: var(--faint); color: var(--heading); }
+  .meta-line { margin-top: 1rem; font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
+  .meta-line a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .meta-line a:hover { color: var(--accent); }
+  .results { display: grid; gap: 0.6rem; margin-top: 1rem; }
+  .results:empty { display: none; }
+  .passage, .claim {
+    display: block; padding: 0.9rem 1rem;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
+    animation: rise 0.35s ease both;
+  }
+  a.passage:hover { border-color: #3f3f46; }
+  .passage .src { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
+  .passage .src b { color: var(--accent); font-weight: 500; }
+  .passage p, .claim p { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--fg); overflow-wrap: anywhere; }
+  .claim { border-color: var(--accent); }
+  .claim q { display: block; margin-top: 0.35rem; font-size: 0.82rem; color: var(--muted); }
+  mark { padding: 0 2px; border-radius: 3px; background: var(--accent-dim); color: var(--accent); }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+  /* How the agent team works: boxes light up for the step being described */
+  .flow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-top: 1.25rem; }
+  .node {
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
+    opacity: 0.45; transition: opacity 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .node.on { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-dim), 0 0 24px var(--accent-dim); }
+  .node .who { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .node .what { margin-top: 0.2rem; font-size: 0.82rem; color: var(--fg); }
+  .node.wide { grid-column: 1 / -1; }
+  .steps { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .steps button {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border); border-radius: 999px; background: none;
+    font-family: var(--mono); font-size: 0.72rem; color: var(--muted); cursor: pointer;
+  }
+  .steps button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .step-text { min-height: 5.5em; margin-top: 0.9rem; color: var(--fg); font-size: 0.95rem; }
+  .step-text > p { display: none; }
+  .step-text > p.on { display: block; animation: rise 0.3s ease both; }
+  .cases { display: grid; gap: 0.6rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .cases li { padding: 0.9rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); font-size: 0.86rem; }
+  .cases b { display: block; margin-bottom: 0.2rem; color: var(--heading); font-weight: 600; }
+  .cases a, .proof a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--faint); }
+  .cases a:hover, .proof a:hover { color: var(--accent); }
+
+  /* What I use and where it is proven */
+  .proof { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: 0.86rem; }
+  .proof th { padding: 0 0.75rem 0.5rem 0; text-align: left; font-family: var(--mono); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  .proof td { padding: 0.65rem 0.75rem 0.65rem 0; border-top: 1px solid var(--border); vertical-align: top; }
+  .proof td:first-child { color: var(--heading); font-weight: 500; }
+  .proof td:last-child { padding-right: 0; font-family: var(--mono); font-size: 0.75rem; }
+  .evalt { width: 100%; margin-top: 1rem; border-collapse: collapse; font-family: var(--mono); font-size: 0.78rem; }
+  .evalt th, .evalt td { padding: 0.45rem 0.5rem 0.45rem 0; border-top: 1px solid var(--border); text-align: right; font-weight: 400; }
+  .evalt th:first-child, .evalt td:first-child { text-align: left; color: var(--fg); }
+  .evalt thead th { border-top: 0; color: var(--faint); }
+  .evalt tr.shipped td { color: var(--accent); }
+  @media (min-width: 720px) {
+    .flow { grid-template-columns: repeat(4, 1fr); }
+    .cases { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 719px) {
+    .proof thead { display: none; }
+    .proof td { display: block; padding: 0.15rem 0; border: 0; }
+    .proof tr { display: block; padding: 0.7rem 0; border-top: 1px solid var(--border); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chip.skeleton, .passage, .claim, .step-text > p.on { animation: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { transition: none !important; }
@@ -303,6 +414,9 @@
   .i18n { display: inline-grid; }
   .i18n > span { grid-area: 1 / 1; }
   .i18n > [lang="ko"] { word-break: keep-all; }
+  /* Short live text: the hidden language takes no room, so the line has no gaps */
+  html[lang="ko"] :is(.livebar, .meta-line, .suggest, .evalt) .i18n > [lang="en"],
+  html:not([lang="ko"]) :is(.livebar, .meta-line, .suggest, .evalt) .i18n > [lang="ko"] { display: none; }
   /* In buttons and nav links the shorter copy sits centered in the fixed box */
   .btn .i18n > span, .topbar a.link .i18n > span { justify-self: center; text-align: center; }
   html[lang="ko"] .i18n > [lang="en"], html:not([lang="ko"]) .i18n > [lang="ko"] { visibility: hidden; opacity: 0; }
@@ -330,9 +444,11 @@
   <div class="container">
     <a class="mono-logo" href="#top" aria-label="Jongin Choi — home">JC</a>
     <nav aria-label="Primary">
-      <a class="link" href="#about" data-ko="소개">About</a>
+      <a class="link" href="#ask" data-ko="물어보기">Ask</a>
+      <a class="link" href="#agents" data-ko="에이전트">Agents</a>
       <a class="link" href="#work" data-ko="데이터·ML">Data &amp; ML</a>
-      <a class="link" href="#shipped" data-ko="자동화">Automation</a>
+      <a class="link" href="#shipped" data-ko="앱">Apps</a>
+      <a class="link" href="#about" data-ko="소개">About</a>
       <a class="link" href="#archive" data-ko="아카이브">Archive</a>
       <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="false">한</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div>
     </nav>
@@ -343,8 +459,8 @@
   <div class="hero" id="top">
     <span class="status" data-ko="서울 · 구직 중">Seoul · open to opportunities</span>
     <h1 data-ko="최종인">Jongin Choi</h1>
-    <p class="role" data-ko="AI 엔지니어 &lt;span class=&quot;sep&quot;&gt;/&lt;/span&gt; ML · 자동화">AI Engineer <span class="sep">/</span> ML &amp; Automation</p>
-    <p class="tagline" data-ko="LLM을 쓰는 도구와 ML 파이프라인을 만들고, 테스트와 검증으로 확인한 것만 내놓습니다.">I build LLM-based tools and ML pipelines, and ship only what tests and honest evaluation back up.</p>
+    <p class="role" data-ko="AI 에이전트 엔지니어 &lt;span class=&quot;sep&quot;&gt;/&lt;/span&gt; LLM 도구 · ML">AI Agent Engineer <span class="sep">/</span> LLM tools &amp; ML</p>
+    <p class="tagline" data-ko="주장을 코드로 확인하는 에이전트와 LLM 도구를 만듭니다(근거 인용, 평가, 테스트). 여러 코딩 에이전트를 검토 단계와 독립 감사가 있는 한 팀으로 운영합니다.">I build agents and LLM tools whose claims are checked in code (quoted evidence, evals, tests), and I run several coding agents as one team with a review gate and an independent audit.</p>
     <div class="actions">
       <a class="btn primary" href="JonginChoi_Resume.pdf" data-href-ko="JonginChoi_Resume_KO.pdf" target="_blank" rel="noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
@@ -365,31 +481,116 @@
       </a>
       -->
     </div>
+    <div class="livebar" aria-label="Live status">
+      <a class="chip skeleton" id="live-push" target="_blank" rel="noreferrer"></a>
+      <a class="chip skeleton" id="live-run" target="_blank" rel="noreferrer"></a>
+      <a class="chip skeleton" id="live-auctions" target="_blank" rel="noreferrer"></a>
+    </div>
   </div>
 
-  <section id="about" aria-labelledby="about-h">
-    <div class="section-head"><h2 id="about-h" data-ko="소개">About</h2><span class="idx">01</span></div>
+  <section id="ask" aria-labelledby="ask-h">
+    <div class="section-head"><h2 id="ask-h" data-ko="포트폴리오에 물어보기">Ask this portfolio</h2><span class="idx">01</span></div>
     <div class="bento">
-      <div class="tile span-4 about">
-        <span class="kicker" data-ko="저는">Who I am</span>
-        <p style="margin-top:0.75rem" data-ko="미국에서 13년을 지내고 돌아와 &lt;strong&gt;서울&lt;/strong&gt;에서 AI 엔지니어 직무를 찾고 있습니다. &lt;strong&gt;Penn State에서 응용데이터과학&lt;/strong&gt;을 전공했고(2025년 학사), 재학 중 대규모 멀티모달 감정 데이터셋 연구의 연구보조원으로 일했습니다. 지금은 서울시 청년취업사관학교(SeSAC) 마포에서 Microsoft AI·클라우드 과정 5기(600시간, 2026.10~2027.02)를 수강하고 있습니다.">I'm based in <strong>Seoul</strong>, back in Korea after 13 years in the US and looking for AI engineering roles. I studied <strong>Applied Data Science at Penn State</strong> (B.S., 2025), where I worked as a research assistant on a large-scale multimodal emotion dataset. I'm now in SeSAC Mapo's Microsoft AI &amp; Cloud Program, Cohort 5 (600 hours, Oct 2026 – Feb 2027).</p>
-        <p data-ko="주로 모델링과 엔지니어링 사이의 일을 합니다. 데이터를 수집·정제하고, 모델을 학습시켜 정직하게 평가한 뒤, API·대시보드·작은 앱처럼 사람들이 쓸 수 있는 형태로 만듭니다. 요즘은 &lt;strong&gt;LLM을 쓰는 도구&lt;/strong&gt;를 주로 만듭니다: 모델이 인용한 근거를 코드로 확인하는 구조화 출력, MCP 서버, 모델을 감싼 API와 배포.">Most of my work sits between modeling and engineering: scraping and cleaning data, training and honestly evaluating models, then wrapping the result in something people can use — an API, a dashboard, or a small app. Lately that mostly means <strong>LLM-based tools</strong>: structured output whose quoted evidence is checked in code, MCP servers, and APIs and deployment around a model.</p>
-        <p data-ko="&lt;strong&gt;한국어와 영어&lt;/strong&gt; 모두 원어민 수준입니다 (TOEIC Speaking 160, AL). 2026년 12월 Microsoft Certified: Azure AI Fundamentals를 취득했습니다.">Fully bilingual in <strong>Korean and English</strong> (TOEIC Speaking 160, AL). Microsoft Certified: Azure AI Fundamentals (Dec 2026).</p>
-      </div>
-      <div class="tile span-2">
-        <span class="kicker" data-ko="기술 스택">Stack</span>
-        <dl class="stack">
-          <div><dt data-ko="언어">Languages</dt><dd>Python, SQL, R, JavaScript, TypeScript</dd></div>
-          <div><dt data-ko="데이터·ML">Data &amp; ML</dt><dd>pandas, NumPy, scikit-learn, XGBoost, PyTorch, Hugging Face, FashionCLIP</dd></div>
-          <div><dt>AI · LLM</dt><dd>Claude API (structured output), MCP servers, Azure OpenAI, LLaVA, Claude Code</dd></div>
-          <div><dt data-ko="백엔드·클라우드·도구">Backend, cloud &amp; tools</dt><dd>FastAPI, Next.js, MySQL, Playwright, Docker, Azure VM, GitHub Actions, Git</dd></div>
-        </dl>
+      <div class="tile span-6 ask" id="ask-tile">
+        <span class="kicker" data-ko="공개 문서 검색 · 서버 함수 + 평가">Retrieval over my public write-ups · server function + eval</span>
+        <h3 data-ko="제 작업에서 무엇이 궁금하신가요?">What do you want to know about my work?</h3>
+        <p data-ko="제 프로젝트의 공개 문서(이 페이지, README, 방법 문서)를 검색합니다. 서버 함수가 BM25로 구절 순위를 매기고(한글은 두 글자 단위로 맞추고, 한글 질문에는 작은 용어집으로 영어 용어를 더함) 출처와 함께 돌려줍니다.">This searches the public write-ups of my projects: this page, the READMEs and the method notes. A serverless function ranks passages with BM25 (Korean matched on character pairs, and a small glossary adds the English term to a Korean question) and returns them with their sources.</p>
+        <form role="search" autocomplete="off">
+          <input type="search" name="q" maxlength="200" aria-label="Question" enterkeyhint="search" placeholder="e.g. How is the auction price model validated?"/>
+          <button class="btn primary" type="submit" data-ko="찾기">Search</button>
+        </form>
+        <div class="suggest">
+          <button type="button" data-q-en="How is the auction price model validated?" data-q-ko="낙찰가 추정은 어떻게 검증했나요?" data-ko="낙찰가 추정은 어떻게 검증했나요?">How is the auction price model validated?</button>
+          <button type="button" data-q-en="What happens when the model says met without evidence?" data-q-ko="모델이 근거 없이 충족이라고 답하면?" data-ko="모델이 근거 없이 충족이라고 답하면?">What if the model says "met" without evidence?</button>
+          <button type="button" data-q-en="Which MCP tools did you build?" data-q-ko="어떤 MCP 도구를 만들었나요?" data-ko="어떤 MCP 도구를 만들었나요?">Which MCP tools did you build?</button>
+          <button type="button" data-q-en="How do you catch an agent's mistakes?" data-q-ko="에이전트의 실수는 어떻게 잡나요?" data-ko="에이전트의 실수는 어떻게 잡나요?">How do you catch an agent's mistakes?</button>
+        </div>
+        <div class="results" aria-live="polite"></div>
+        <div class="meta-line" id="ask-meta"></div>
+        <div class="meta-line" id="ask-eval"></div>
+        <p class="pdr" data-ko="모델이 답을 쓰는 단계도 만들고 테스트했습니다. 문장마다 구절을 인용해야 하고, 인용이 구절에 없는 문장은 코드에서 뺍니다. 이 공개 페이지에서는 꺼 두어서, 검색은 모델을 부르지 않고 비용도 들지 않습니다.">Writing the answer with a model is built and tested too: each sentence must quote a passage, and a sentence whose quote is not in the passage is dropped in code. It is switched off on this public page, so a search calls no model and costs nothing.</p>
       </div>
     </div>
   </section>
 
+  <section id="agents" aria-labelledby="agents-h">
+    <div class="section-head"><h2 id="agents-h" data-ko="AI 에이전트 · LLM 도구">AI agents &amp; LLM tools</h2><span class="idx">02</span></div>
+    <div class="bento">
+      <div class="tile span-6" id="orchestration">
+        <span class="kicker" data-ko="일하는 방식 · Claude Code 여러 세션">How I work · Claude Code, several sessions</span>
+        <h3 data-ko="서로의 실수를 잡는 팀으로 코딩 에이전트 운영하기">Running coding agents as a team that catches its own mistakes</h3>
+        <div class="steps" role="group" aria-label="Steps"><button type="button" data-on="me leader workers rules" aria-pressed="true" data-ko="1 지시">1 Assign</button><button type="button" data-on="workers sources" aria-pressed="false" data-ko="2 작업">2 Work</button><button type="button" data-on="workers leader rules" aria-pressed="false" data-ko="3 검토 단계">3 Review gate</button><button type="button" data-on="auditor sources leader me" aria-pressed="false" data-ko="4 감사">4 Audit</button><button type="button" data-on="leader rules" aria-pressed="false" data-ko="5 규칙으로 남김">5 Fix the rule</button></div>
+        <div class="flow">
+          <div class="node" id="n-me"><div class="who" data-ko="나">Me</div><div class="what" data-ko="목표를 정하고, 밖으로 나가는 일을 승인">sets the goal, approves what leaves the machine</div></div>
+          <div class="node" id="n-leader"><div class="who" data-ko="리더">Leader</div><div class="what" data-ko="일을 나누고, 검토하고, 규칙을 관리">splits the work, reviews, keeps the rules</div></div>
+          <div class="node" id="n-workers"><div class="who" data-ko="작업자">Workers</div><div class="what" data-ko="웹앱 · 문서 · 데이터 파이프라인, 각자 한 세션">web app · documents · data pipeline, one session each</div></div>
+          <div class="node" id="n-sources"><div class="who" data-ko="원본 기록">Original records</div><div class="what" data-ko="git 기록 · 실행 로그 · 완료 기록">git log · run logs · record of finished work</div></div>
+          <div class="node wide" id="n-auditor"><div class="who" data-ko="감사">Auditor</div><div class="what" data-ko="읽기 전용, 하루 두 번: 리더의 보고를 원본 기록과 대조">read-only, twice a day: compares the leader's reports with the original records</div></div>
+          <div class="node wide" id="n-rules"><div class="who" data-ko="규칙 + 사실 원장">Rules + fact ledger</div><div class="what" data-ko="묻지 않고 해도 되는 일, 그리고 확인된 문장들">what may be done without asking, and the sentences that have been verified</div></div>
+        </div>
+        <div class="step-text">
+          <p class="on" data-ko="제가 리더에게 목표를 줍니다. 리더는 일을 나눠 작업자마다 지시를 보내고, 묻지 않고 해도 되는 일과 기다려야 하는 일을 정한 규칙을 함께 붙입니다.">I give the leader a goal. The leader splits it into tasks and sends each worker its task together with the rules that apply: what may be done without asking, and what must wait.</p>
+          <p data-ko="작업자는 각자 세션에서 코드를 쓰고, 데이터를 모으고, 문서 초안을 만듭니다. 턴마다 한 일, 확인한 방법, 아직 확인하지 못한 것을 짧게 남깁니다.">Each worker writes code, collects data or drafts documents in its own session. Every turn ends with a short log: what was done, how it was checked, and what is still unverified.</p>
+          <p data-ko="밖으로 나가는 일(push, 제출, 메시지)은 REVIEW READY에서 멈춥니다. 리더가 테스트와 사실 원장에 대조한 뒤 APPROVED로 답하거나 이유를 붙여 돌려보냅니다.">Anything that leaves the machine (a push, a submission, a message) stops at REVIEW READY. The leader checks it against the tests and the fact ledger, then answers APPROVED or sends it back with the reason.</p>
+          <p data-ko="하루 두 번, 읽기만 하도록 지시한 별도 세션이 리더의 보고를 원본 기록과 대조합니다. 리더에게는 사실만 알리고 지시는 하지 않으며, 확인하지 못한 것은 못 했다고 저에게 알립니다.">Twice a day a separate session, told to read only, compares what the leader reported with the original records. It passes the leader facts, never orders, and tells me what it could not verify.</p>
+          <p data-ko="놓친 것은 규칙이나 테스트로 남겨, 다음에는 운이 아니라 시스템이 잡게 합니다. 아래 네 사례가 각각 하나씩 추가했습니다.">Every miss ends as a rule or a test, so the next one is caught by the system and not by luck. Each of the four cases below added one.</p>
+        </div>
+        <ul class="cases">
+          <li><b data-ko="중복 작업을 나가기 전에 막음">Duplicate work stopped before it went out</b><p style="margin:0;font-size:inherit" data-ko="작업자가 새 일이라며 올린 것을 리더가 승인했습니다. 감사 세션이 완료 기록과 대조해 보니 같은 대상이 닷새 전에 다른 번호로 이미 처리돼 있었습니다. 나가기 전에 취소했고, &quot;올리기 전에 기록부터 검색&quot;이 규칙이 됐습니다.">A worker queued a task as new and the leader approved it. The auditor matched it against the record of finished work: the same target had been handled five days earlier under a different ID. It was cancelled before it went out, and "search the record before proposing" became a rule.</p></li>
+          <li><b data-ko="&quot;인터넷 끊김&quot;의 정체는 잠든 노트북">The "network outage" was a sleeping laptop</b><p style="margin:0;font-size:inherit" data-ko="리더는 밤새 실패한 점검을 인터넷 끊김으로 기록했습니다. 감사 세션이 시스템 전원 로그를 읽어 보니 노트북이 덮개가 닫힌 채 배터리로 잠들어 있었습니다. 보고를 바로잡았고, 이후 점검마다 전원 상태를 함께 적습니다.">The leader logged a night of failed check-ins as lost internet. The auditor read the system power log: the laptop had been asleep on battery with its lid closed. The report was corrected, and every check-in now records the power state.</p></li>
+          <li><b data-ko="흐린 글씨는 지시가 아님">Ghost text is not an instruction</b><p style="margin:0;font-size:inherit" data-ko="터미널은 에이전트 입력창에 흐린 자동 제안을 띄웁니다. 한 번은 이것을 제가 친 글로 읽은 적이 있습니다. 지금은 읽기 전에 글자가 흐린지부터 확인하고, 제가 실제로 보낸 것만 승인으로 칩니다.">The terminal shows a greyed-out suggestion in an agent's input box. Once it was read as something I had typed. Now a session checks whether the text is dimmed before reading it, and only what I actually sent counts as approval.</p></li>
+          <li><b data-ko="README 숫자가 어긋나지 않게">README numbers that cannot drift</b><p style="margin:0;font-size:inherit" data-ko="문서의 숫자는 손으로 옮겨 적던 것이었습니다. 지금은 &lt;a href=&quot;https://github.com/nopgae/used-car-compare/blob/main/docs/numbers.test.ts&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;테스트&lt;/a&gt;가 문서에 적힌 숫자를 읽어 평가 스크립트가 쓴 파일과 비교하므로, 낡은 숫자는 테스트에서 실패합니다.">Numbers in the docs used to be copied by hand. Now <a href="https://github.com/nopgae/used-car-compare/blob/main/docs/numbers.test.ts" target="_blank" rel="noreferrer">a test</a> reads the documented numbers and compares them with the file the evaluation writes, so a stale number fails the test run.</p></li>
+        </ul>
+        <p class="pdr" style="margin-top:1rem" data-ko="각 세션은 터미널 탭(herdr) 하나에서 도는 Claude Code 에이전트이고, 점검과 감사는 예약된 프롬프트입니다. 세션 기록은 개인정보가 섞여 있어 공개하지 않습니다. 구조와 네 사례는 실제로 있었던 대로 적었습니다.">Each session is a Claude Code agent in its own terminal tab (herdr); check-ins and audits are scheduled prompts. The session logs stay private because they contain personal data. The structure and the four cases are described as they happened.</p>
+      </div>
+
+      <div class="tile span-4" id="proof">
+        <span class="kicker" data-ko="최신 모델을 실제로 쓰는 방식">Frontier models in practice</span>
+        <h3 data-ko="무엇을 쓰는지, 그리고 증명하는 파일">What I use, and the file that proves it</h3>
+        <table class="proof">
+          <thead><tr><th data-ko="무엇을">What</th><th data-ko="어떻게">How</th><th data-ko="어디에">Where</th></tr></thead>
+          <tbody>
+            <tr><td data-ko="구조화 출력, 근거를 코드로 확인">Structured output, evidence checked in code</td><td data-ko="&quot;충족&quot;으로 표시한 요건은 사실 원장을 글자 그대로 인용해야 하고, 인용이 없으면 코드가 등급을 내립니다.">A requirement marked "met" must quote the fact ledger word for word; if the quote is not there, the code downgrades it.</td><td><a href="https://github.com/nopgae/job-apply-agent/blob/main/match.py" target="_blank" rel="noreferrer">job-apply-agent/match.py</a></td></tr>
+            <tr><td data-ko="MCP 서버">MCP servers</td><td data-ko="공매 데이터를 에이전트 도구 4개로(TypeScript SDK), 주차 검색을 도구 1개로(Python SDK) 만들어 Claude Code에 연결했습니다.">Auction data as four agent tools (TypeScript SDK) and a parking search tool (Python SDK), both connected to Claude Code.</td><td><a href="https://github.com/nopgae/used-car-compare/blob/main/mcp/server.ts" target="_blank" rel="noreferrer">used-car-compare/mcp/server.ts</a><br><a href="https://github.com/nopgae/starbucks-parking-finder/blob/main/mcp/server.py" target="_blank" rel="noreferrer">starbucks-parking-finder/mcp/server.py</a></td></tr>
+            <tr><td data-ko="Agent Skill">Agent Skills</td><td data-ko="데이터와 검색 스크립트, 사용 지침을 묶어 AI가 원문을 근거로 답하게 했습니다.">Data, a search script and instructions packaged so an assistant answers from the original notes.</td><td><a href="https://github.com/nopgae/used-car-compare/blob/main/skills/onbid-auction/SKILL.md" target="_blank" rel="noreferrer">onbid-auction/SKILL.md</a><br><a href="https://github.com/nopgae/starbucks-parking-finder/blob/main/skills/starbucks-parking/SKILL.md" target="_blank" rel="noreferrer">starbucks-parking/SKILL.md</a></td></tr>
+            <tr><td data-ko="검색 + CI를 막는 평가">Retrieval with an eval that gates CI</td><td data-ko="이 페이지의 검색입니다. 정답을 붙인 질문 32개로 세 가지 설정을 비교하고, 빌드가 넘어야 하는 하한을 둡니다.">The search on this page: 32 labelled questions, three settings compared, and a floor the build must stay above.</td><td><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/eval.mjs" target="_blank" rel="noreferrer">rag/eval.mjs</a><br><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/retrieve.js" target="_blank" rel="noreferrer">rag/retrieve.js</a></td></tr>
+            <tr><td data-ko="인용해야 하는 생성 답변">Generated answers that must quote</td><td data-ko="모델이 쓴 문장은 인용이 해당 구절에 실제로 있을 때만 남깁니다.">A sentence from the model is kept only if its quote is found in the passage it cites.</td><td><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/verify.js" target="_blank" rel="noreferrer">rag/verify.js</a><br><a href="https://github.com/nopgae/nopgae.github.io/blob/main/api/ask.js" target="_blank" rel="noreferrer">api/ask.js</a></td></tr>
+            <tr><td data-ko="코딩 에이전트 여러 개를 한 팀으로">Several coding agents as one team</td><td data-ko="Claude Code 세션들을 리더, 작업자, 검토 단계, 예약된 점검, 읽기 전용 감사로 나눠 운영합니다.">Claude Code sessions with a leader, workers, a review gate, scheduled check-ins and a read-only audit.</td><td><a href="#orchestration" data-ko="↑ 위 타일">↑ the tile above</a></td></tr>
+            <tr><td data-ko="비전·언어 모델">Vision-language model</td><td data-ko="LLaVA 7B로 게시물의 감정을 일으킨 이미지 요소를 찾습니다.">LLaVA 7B finds which part of an image triggered the emotion in a post.</td><td><a href="https://github.com/nopgae/feelreel-mini" target="_blank" rel="noreferrer">feelreel-mini</a></td></tr>
+            <tr><td data-ko="AI가 쓴 코드는 테스트 뒤에 반영">Tests before AI-written code is merged</td><td data-ko="Claude Code와 함께 쓴 코드는 직접 실행하고 테스트한 뒤에만 반영합니다. 공매 앱의 Vitest 테스트는 68개입니다.">Code written with Claude Code is run and tested before it goes in; the auction app has 68 Vitest tests.</td><td><a href="https://github.com/nopgae/used-car-compare#readme" target="_blank" rel="noreferrer">used-car-compare</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tile span-2" id="eval">
+        <span class="kicker" data-ko="페이지를 열 때 저장소에서 읽음">Read from the repo at page load</span>
+        <h3 data-ko="검색 평가">Retrieval eval</h3>
+        <p data-ko="맞는 프로젝트의, 정답이 들어 있는 구절이 1위 또는 3위 안에 든 질문의 비율입니다.">Share of questions where a passage from the right project, containing the answer, is ranked first or in the top three.</p>
+        <table class="evalt" id="eval-table"></table>
+        <div class="spacer"></div>
+        <p class="pdr" data-ko="질문과 정답은 제가 만든 것이라, 벤치마크가 아니라 회귀 검사로 읽어 주세요.">Questions and labels are mine, so read this as a regression check, not a benchmark.</p>
+      </div>
+
+      <a class="tile span-6" href="https://github.com/nopgae/starbucks-parking-finder" target="_blank" rel="noreferrer">
+        <span class="kicker" data-ko="데이터 파이프라인 + AI 스킬">Data pipeline + AI skill</span>
+        <h3 data-ko="스타벅스 주차 검색 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Starbucks Parking Finder <span class="arrow">↗</span></h3>
+        <p data-ko="공식 매장 찾기는 주차 정보가 자유 텍스트라 &quot;2시간 이상 무료 주차&quot; 같은 조건으로 거를 수 없습니다. 전국 매장의 주차 안내를 모아 규칙 파서로 정리하고, Claude·ChatGPT 같은 AI가 매장별 안내 원문을 근거로 답하도록 지역별 데이터와 검색 스크립트를 스킬로 묶었습니다. 검색 스크립트는 공식 Python SDK로 find_parking 도구로 감싼 MCP 서버로도 만들어 Claude Code에 연결했습니다.">The official store locator only has free-text parking notes, so you can't filter by "free parking for 2+ hours". I collected every store's note, classified them with a rule-based parser, and packaged per-region data and a search script as a skill so AI assistants like Claude or ChatGPT answer from each store's original note. The search script also runs as an MCP server (official Python SDK, a find_parking tool) connected to Claude Code.</p>
+        <p class="pdr" data-ko="문제: 거를 수 없는 주차 메모 → Playwright로 요청 구조 분석 후 그 요청을 직접 호출해 수집, 규칙 파서(표본 50개, AI 라벨 기준 정확도 82%→92%, 단위 테스트 21개, CI), AI용 데이터·스킬 → 매장 2,212곳, 주차 안내 2,199곳">Problem: unfilterable parking notes → found the store-locator request with Playwright and called it directly, rule-based parser (82% → 92% on a 50-note sample, AI-labeled; 21 unit tests, CI), AI-readable data and skill → 2,212 stores, 2,199 with a parking note.</p>
+        <div class="spacer"></div>
+        <div class="big">2,212<small data-ko="매장 · 표본 정확도 92% (AI 라벨)">stores · 92% sample accuracy (AI-labeled)</small></div>
+        <ul class="tags"><li>TypeScript</li><li>Playwright</li><li>Python</li><li>MCP</li><li>GitHub Actions</li></ul>
+      </a>
+      <a class="tile span-6" href="https://github.com/nopgae/job-apply-agent" target="_blank" rel="noreferrer">
+        <span class="kicker" data-ko="개인 · 2026.11 ~">Personal · Nov 2026 –</span>
+        <h3>job-apply-agent <span class="arrow">↗</span></h3>
+        <p data-ko="다섯 곳에서 채용 공고를 모으고 Claude의 구조화 출력으로 공고의 자격요건을 경험 목록과 대조합니다. 지원서 입력은 Claude Code가 브라우저를 조작해 채우고, 제출 전에 건별로 검토 단계를 거칩니다.">Collects postings from five Korean job sites and matches each requirement against a list of verified experience with Claude structured output. Claude Code fills application forms in the browser, and each one goes through a review step before it is submitted.</p>
+        <p class="pdr" data-ko="문제: 근거 없이 &quot;충족&quot;이라고 답하는 모델 → 인용한 근거 문장이 경험 목록에 없으면 코드에서 &quot;미충족&quot;으로 바꿈">Problem: a model answering &quot;met&quot; without evidence → a &quot;met&quot; whose quoted evidence is not in the list is downgraded to unmet in code</p>
+        <ul class="tags"><li>Python</li><li>Claude API</li></ul>
+      </a>
+    </div>
+  </section>
+
   <section id="work" aria-labelledby="work-h">
-    <div class="section-head"><h2 id="work-h" data-ko="데이터분석 · ML">Data analysis &amp; ML</h2><span class="idx">02</span></div>
+    <div class="section-head"><h2 id="work-h" data-ko="데이터분석 · ML">Data analysis &amp; ML</h2><span class="idx">03</span></div>
     <div class="bento">
       <a class="tile span-6" href="https://github.com/Hosoin/Clueless" target="_blank" rel="noreferrer">
         <span class="kicker" data-ko="팀 프로젝트 · SeSAC Microsoft AI School · 2026.11 ~ 2026.12">Team project · SeSAC Microsoft AI School · Nov – Dec 2026</span>
@@ -404,11 +605,11 @@
       <a class="tile span-4" href="https://nopgae.github.io/used-car-compare/" target="_blank" rel="noreferrer">
         <span class="kicker" data-ko="개인 · 2026.11 ~ &lt;span class=&quot;live&quot;&gt;● 운영 중&lt;/span&gt;">Personal · Nov 2026 – <span class="live">● LIVE</span></span>
         <h3 data-ko="중고차 공매 시세 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Vehicle auction prices <span class="arrow">↗</span></h3>
-        <p data-ko="온비드 공공 API의 차량 공매 결과 7.9만 건을 MySQL에 모아 낙찰가와 낙찰까지 걸리는 회차를 추정하고, 지금 진행 중인 공매를 사진 카드로 보여 주는 Next.js 웹앱입니다. 코드는 github.com/nopgae/used-car-compare에 있습니다.">Next.js app that collects 79K vehicle auction results from the Onbid public API into MySQL, estimates winning bids and how many rounds an item takes to sell, and shows auctions open now as photo cards. Code: github.com/nopgae/used-car-compare.</p>
-        <p class="pdr" data-ko="문제: 공매 낙찰가와 회수 시점을 믿을 만하게 추정하기 → 과거 데이터로만 학습해 6개월씩 4번 검증, 최저입찰가 하한 적용, 첫 회차 낙찰 여부는 로지스틱 회귀(AUC 0.79, 단순 규칙 0.77), 회차별 누적 낙찰률은 안 팔린 채 끝난 공매를 따로 세는 방식(Aalen-Johansen)으로 계산, GitHub Actions로 하루 두 번 자동 수집·배포, Vitest 테스트 54개">Problem: estimating auction prices and time to sale you can trust → trained only on earlier data and tested on four 6-month windows, minimum-bid floor, first-round sale predicted with logistic regression (AUC 0.79 vs. 0.77 for a simple rule), cumulative sale rates by round that count auctions ended unsold as a separate outcome (Aalen–Johansen), collected and deployed twice a day by GitHub Actions, 54 Vitest tests</p>
+        <p data-ko="온비드 공공 API의 차량 공매 결과 7.9만 건을 MySQL에 모아 낙찰가와 낙찰까지 걸리는 회차를 추정하고, 지금 진행 중인 공매를 사진 카드로 보여 주는 Next.js 웹앱입니다. 같은 데이터와 추정 로직을 MCP 서버(도구 4개)와 Agent Skill로도 내놓아 에이전트가 도구로 씁니다. 코드는 github.com/nopgae/used-car-compare에 있습니다.">Next.js app that collects 79K vehicle auction results from the Onbid public API into MySQL, estimates winning bids and how many rounds an item takes to sell, and shows auctions open now as photo cards. The same data and estimates are also exposed to agents as an MCP server (4 tools) with an Agent Skill. Code: github.com/nopgae/used-car-compare.</p>
+        <p class="pdr" data-ko="문제: 공매 낙찰가와 회수 시점을 믿을 만하게 추정하기 → 과거 데이터로만 학습해 6개월씩 4번 검증, 최저입찰가 하한 적용, 첫 회차 낙찰 여부는 로지스틱 회귀(AUC 0.79, 단순 규칙 0.77), 회차별 누적 낙찰률은 안 팔린 채 끝난 공매를 따로 세는 방식(Aalen-Johansen)으로 계산, GitHub Actions로 하루 두 번 자동 수집·배포, Vitest 테스트 68개">Problem: estimating auction prices and time to sale you can trust → trained only on earlier data and tested on four 6-month windows, minimum-bid floor, first-round sale predicted with logistic regression (AUC 0.79 vs. 0.77 for a simple rule), cumulative sale rates by round that count auctions ended unsold as a separate outcome (Aalen–Johansen), collected and deployed twice a day by GitHub Actions, 68 Vitest tests</p>
         <div class="spacer"></div>
         <div class="big">20–22%<small data-ko="낙찰가 오차 중앙값 · 6개월×4번 검증">median price error · 4 walk-forward windows</small></div>
-        <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>MySQL</li><li>GitHub Actions</li></ul>
+        <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>MySQL</li><li>MCP</li><li>GitHub Actions</li></ul>
       </a>
       <a class="tile span-2" href="https://github.com/nopgae/reddit-sentiment-roberta" target="_blank" rel="noreferrer">
         <span class="kicker" data-ko="개인 · 2026.03 ~ 2026.10">Personal · Mar – Oct 2026</span>
@@ -461,17 +662,8 @@
   </section>
 
   <section id="shipped" aria-labelledby="shipped-h">
-    <div class="section-head"><h2 id="shipped-h" data-ko="자동화 · 클라우드">Automation &amp; cloud</h2><span class="idx">03</span></div>
+    <div class="section-head"><h2 id="shipped-h" data-ko="앱">Apps</h2><span class="idx">04</span></div>
     <div class="bento">
-      <a class="tile span-6" href="https://github.com/nopgae/starbucks-parking-finder" target="_blank" rel="noreferrer">
-        <span class="kicker" data-ko="데이터 파이프라인 + AI 스킬">Data pipeline + AI skill</span>
-        <h3 data-ko="스타벅스 주차 검색 &lt;span class=&quot;arrow&quot;&gt;↗&lt;/span&gt;">Starbucks Parking Finder <span class="arrow">↗</span></h3>
-        <p data-ko="공식 매장 찾기는 주차 정보가 자유 텍스트라 &quot;2시간 이상 무료 주차&quot; 같은 조건으로 거를 수 없습니다. 전국 매장의 주차 안내를 모아 규칙 파서로 정리하고, Claude·ChatGPT 같은 AI가 매장별 안내 원문을 근거로 답하도록 지역별 데이터와 검색 스크립트를 스킬로 묶었습니다. 검색 스크립트는 공식 Python SDK로 find_parking 도구로 감싼 MCP 서버로도 만들어 Claude Code에 연결했습니다.">The official store locator only has free-text parking notes, so you can't filter by "free parking for 2+ hours". I collected every store's note, classified them with a rule-based parser, and packaged per-region data and a search script as a skill so AI assistants like Claude or ChatGPT answer from each store's original note. The search script also runs as an MCP server (official Python SDK, a find_parking tool) connected to Claude Code.</p>
-        <p class="pdr" data-ko="문제: 거를 수 없는 주차 메모 → Playwright로 요청 구조 분석 후 그 요청을 직접 호출해 수집, 규칙 파서(표본 50개, AI 라벨 기준 정확도 82%→92%, 단위 테스트 21개, CI), AI용 데이터·스킬 → 매장 2,212곳, 주차 안내 2,199곳">Problem: unfilterable parking notes → found the store-locator request with Playwright and called it directly, rule-based parser (82% → 92% on a 50-note sample, AI-labeled; 21 unit tests, CI), AI-readable data and skill → 2,212 stores, 2,199 with a parking note.</p>
-        <div class="spacer"></div>
-        <div class="big">2,212<small data-ko="매장 · 표본 정확도 92% (AI 라벨)">stores · 92% sample accuracy (AI-labeled)</small></div>
-        <ul class="tags"><li>TypeScript</li><li>Playwright</li><li>Python</li><li>MCP</li><li>GitHub Actions</li></ul>
-      </a>
       <a class="tile span-6 with-shot" href="https://github.com/nopgae/lyrics-overlay" target="_blank" rel="noreferrer">
         <div>
         <span class="kicker" data-ko="macOS 앱 · v1.1.1 (2026.12)">macOS app · v1.1.1 (Dec 2026)</span>
@@ -483,18 +675,32 @@
         </div>
         <img class="shot" src="img/lyrics-overlay.jpg" width="1000" height="636" loading="lazy" alt="Lyrics Overlay full-lyrics window showing synced lyrics and album art">
       </a>
-      <a class="tile span-6" href="https://github.com/nopgae/job-apply-agent" target="_blank" rel="noreferrer">
-        <span class="kicker" data-ko="개인 · 2026.11 ~">Personal · Nov 2026 –</span>
-        <h3>job-apply-agent <span class="arrow">↗</span></h3>
-        <p data-ko="다섯 곳에서 채용 공고를 모으고 Claude의 구조화 출력으로 공고의 자격요건을 경험 목록과 대조합니다. 지원서 입력은 Claude Code가 브라우저를 조작해 채우고, 제출 전에 건별로 검토 단계를 거칩니다.">Collects postings from five Korean job sites and matches each requirement against a list of verified experience with Claude structured output. Claude Code fills application forms in the browser, and each one goes through a review step before it is submitted.</p>
-        <p class="pdr" data-ko="문제: 근거 없이 &quot;충족&quot;이라고 답하는 모델 → 인용한 근거 문장이 경험 목록에 없으면 코드에서 &quot;미충족&quot;으로 바꿈">Problem: a model answering &quot;met&quot; without evidence → a &quot;met&quot; whose quoted evidence is not in the list is downgraded to unmet in code</p>
-        <ul class="tags"><li>Python</li><li>Claude API</li></ul>
-      </a>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="section-head"><h2 id="about-h" data-ko="소개">About</h2><span class="idx">05</span></div>
+    <div class="bento">
+      <div class="tile span-4 about">
+        <span class="kicker" data-ko="저는">Who I am</span>
+        <p style="margin-top:0.75rem" data-ko="미국에서 13년을 지내고 돌아와 &lt;strong&gt;서울&lt;/strong&gt;에서 AI 엔지니어 직무를 찾고 있습니다. &lt;strong&gt;Penn State에서 응용데이터과학&lt;/strong&gt;을 전공했고(2025년 학사), 재학 중 대규모 멀티모달 감정 데이터셋 연구의 연구보조원으로 일했습니다. 지금은 서울시 청년취업사관학교(SeSAC) 마포에서 Microsoft AI·클라우드 과정 5기(600시간, 2026.10~2027.02)를 수강하고 있습니다.">I'm based in <strong>Seoul</strong>, back in Korea after 13 years in the US and looking for AI engineering roles. I studied <strong>Applied Data Science at Penn State</strong> (B.S., 2025), where I worked as a research assistant on a large-scale multimodal emotion dataset. I'm now in SeSAC Mapo's Microsoft AI &amp; Cloud Program, Cohort 5 (600 hours, Oct 2026 – Feb 2027).</p>
+        <p data-ko="주로 모델링과 엔지니어링 사이의 일을 합니다. 데이터를 수집·정제하고, 모델을 학습시켜 정직하게 평가한 뒤, API·대시보드·작은 앱처럼 사람들이 쓸 수 있는 형태로 만듭니다. 요즘은 &lt;strong&gt;LLM을 쓰는 도구&lt;/strong&gt;를 주로 만듭니다: 모델이 인용한 근거를 코드로 확인하는 구조화 출력, MCP 서버, 모델을 감싼 API와 배포.">Most of my work sits between modeling and engineering: scraping and cleaning data, training and honestly evaluating models, then wrapping the result in something people can use — an API, a dashboard, or a small app. Lately that mostly means <strong>LLM-based tools</strong>: structured output whose quoted evidence is checked in code, MCP servers, and APIs and deployment around a model.</p>
+        <p data-ko="&lt;strong&gt;한국어와 영어&lt;/strong&gt; 모두 원어민 수준입니다 (TOEIC Speaking 160, AL). 2026년 12월 Microsoft Certified: Azure AI Fundamentals를 취득했습니다.">Fully bilingual in <strong>Korean and English</strong> (TOEIC Speaking 160, AL). Microsoft Certified: Azure AI Fundamentals (Dec 2026).</p>
+      </div>
+      <div class="tile span-2">
+        <span class="kicker" data-ko="기술 스택">Stack</span>
+        <dl class="stack">
+          <div><dt data-ko="언어">Languages</dt><dd>Python, SQL, R, JavaScript, TypeScript</dd></div>
+          <div><dt data-ko="데이터·ML">Data &amp; ML</dt><dd>pandas, NumPy, scikit-learn, XGBoost, PyTorch, Hugging Face, FashionCLIP</dd></div>
+          <div><dt>AI · LLM</dt><dd>Claude API (structured output), MCP servers, Agent Skills, Claude Code (multi-session), retrieval + evals, Azure OpenAI, LLaVA</dd></div>
+          <div><dt data-ko="백엔드·클라우드·도구">Backend, cloud &amp; tools</dt><dd>FastAPI, Next.js, MySQL, Playwright, Docker, Azure VM, GitHub Actions, Git</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
   <section id="archive" aria-labelledby="archive-h">
-    <div class="section-head"><h2 id="archive-h" data-ko="아카이브">Archive</h2><span class="idx">04</span></div>
+    <div class="section-head"><h2 id="archive-h" data-ko="아카이브">Archive</h2><span class="idx">06</span></div>
     <ul class="archive">
       <li><a href="https://github.com/nopgae/price-tracker" target="_blank" rel="noreferrer"><span class="t">Price Tracker</span><span class="m">Supabase · JavaScript</span><span class="d" data-ko="Supabase + 단일 HTML 상품 가격 추적기 (데모 종료)">Product price tracker on Supabase, single-file HTML (demo offline)</span></a></li>
       <li><a href="https://github.com/nopgae/nun" target="_blank" rel="noreferrer"><span class="t">눈 (Nun)</span><span class="m" data-ko="공공데이터 API · 지도">Public data APIs · Maps</span><span class="d" data-ko="국내 공공 CCTV 영상을 지도에서 실시간으로 보는 뷰어">Real-time map viewer for Korea's public camera feeds</span></a></li>
@@ -509,7 +715,7 @@
 
     <div class="contact">
       <h2 data-ko="이야기 나눠요.">Let's talk.</h2>
-      <p data-ko="서울에서 AI 엔지니어·ML·자동화 직무를 찾고 있습니다.">Open to AI engineering, ML, and automation roles in Seoul.</p>
+      <p data-ko="서울에서 AI 에이전트·LLM·ML 엔지니어 직무를 찾고 있습니다.">Open to AI agent engineering, LLM and ML roles in Seoul.</p>
       <div class="actions" style="margin-top:1.5rem">
         <a class="btn primary" href="mailto:jic.jonginchoi@gmail.com" data-ko="이메일 보내기">Email me</a>
         <a class="btn" href="JonginChoi_Resume.pdf" data-href-ko="JonginChoi_Resume_KO.pdf" target="_blank" rel="noreferrer" data-ko="이력서 ↗">Resume ↗</a>
@@ -519,7 +725,7 @@
 
   <footer>
     <span data-ko="© 2026 최종인">© 2026 Jongin Choi</span>
-    <span data-ko="직접 작성한 HTML·CSS · 빌드 없음">Hand-written HTML &amp; CSS · no build step</span>
+    <span data-ko="직접 작성한 HTML·CSS·JS · 빌드 없음 · 서버 함수 1개">Hand-written HTML, CSS &amp; JS · no build step · one serverless function</span>
   </footer>
 </main>
 
@@ -551,8 +757,8 @@
 
   // 한/EN toggle: swap text from data-ko, and resume links from data-href-ko
   const META = {
-    en: { title: "Jongin Choi — AI Engineer", desc: "Jongin Choi — AI engineer in Seoul. LLM tools, ML, and automation projects." },
-    ko: { title: "최종인 — AI 엔지니어", desc: "서울의 AI 엔지니어 최종인. LLM 도구, ML, 자동화 프로젝트." },
+    en: { title: "Jongin Choi — AI Agent Engineer", desc: "Jongin Choi — AI agent engineer in Seoul. Agents and LLM tools backed by evidence checks, evals and tests." },
+    ko: { title: "최종인 — AI 에이전트 엔지니어", desc: "서울의 AI 에이전트 엔지니어 최종인. 근거 확인·평가·테스트를 갖춘 에이전트와 LLM 도구." },
   };
   // Both languages sit stacked in one grid cell and only visibility flips,
   // so every box keeps the size of its longer version and nothing shifts.
@@ -581,6 +787,7 @@
     });
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     document.title = META[lang].title;
+    document.querySelector(".ask input").placeholder = lang === "ko" ? "예: 낙찰가 추정은 어떻게 검증했나요?" : "e.g. How is the auction price model validated?";
     document.querySelector('meta[name="description"]').content = META[lang].desc;
     try { localStorage.setItem("lang", lang); } catch {}
   };
@@ -600,6 +807,165 @@
   if (initial === "ko") setLang("ko");
   // Turn transitions on only after the first paint, so a saved language doesn't animate on load
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("i18n-ready")));
+
+  // ---------- Live data, the search box and the agent-team walkthrough ----------
+  const SITE_REPO = "https://github.com/nopgae/nopgae.github.io/blob/main/";
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Same two-span structure the 한/EN toggle uses, for text that arrives after load
+  const t = (en, ko) => `<span class="i18n"><span lang="en">${en}</span><span lang="ko">${ko}</span></span>`;
+  const ago = (iso) => {
+    const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000));
+    const [n, en, ko] = m < 60 ? [m, "min", "분"] : m < 1440 ? [Math.round(m / 60), "h", "시간"] : [Math.round(m / 1440), "d", "일"];
+    return t(`${n}${en} ago`, `${n}${ko} 전`);
+  };
+  // The GitHub API allows 60 calls an hour per visitor without a token, so keep answers for 10 minutes
+  const getJSON = async (url, cacheMin) => {
+    const key = "j:" + url;
+    try {
+      const hit = JSON.parse(sessionStorage.getItem(key));
+      if (hit && Date.now() - hit.at < cacheMin * 60000) return hit.data;
+    } catch {}
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(url + " " + res.status);
+    const data = await res.json();
+    if (cacheMin) try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch {}
+    return data;
+  };
+
+  // Hero chips: each one is removed if its source cannot be reached, never shown with a stale guess
+  const chip = (id, html, href) => {
+    const el = document.getElementById(id);
+    el.classList.remove("skeleton");
+    el.innerHTML = html;
+    el.href = href;
+  };
+  const drop = (id) => document.getElementById(id).remove();
+  getJSON("https://api.github.com/users/nopgae/events/public?per_page=30", 10).then((events) => {
+    const push = events.find((e) => e.type === "PushEvent");
+    if (!push) return drop("live-push");
+    chip("live-push", `<span class="dot"></span>${t("latest push", "최근 push")} <b>${esc(push.repo.name.split("/")[1])}</b> ${ago(push.created_at)}`, `https://github.com/${esc(push.repo.name)}/commits`);
+  }).catch(() => drop("live-push"));
+  getJSON("https://api.github.com/repos/nopgae/used-car-compare/actions/runs?per_page=1", 10).then(({ workflow_runs: [run] }) => {
+    if (!run) return drop("live-run");
+    const state = run.status !== "completed" ? ["", t("running", "실행 중")] : run.conclusion === "success" ? ["", t("passed", "성공")] : [" bad", t("failed", "실패")];
+    chip("live-run", `<span class="dot${state[0]}"></span>${t("auction data pipeline", "공매 데이터 파이프라인")} <b>${state[1]}</b> ${ago(run.updated_at)}`, run.html_url);
+  }).catch(() => drop("live-run"));
+  (window.requestIdleCallback || setTimeout)(() => {
+    fetch("https://nopgae.github.io/used-car-compare/data/live.json").then((r) => r.json()).then((d) => {
+      chip("live-auctions", `<span class="dot"></span><b>${d.listings.length}</b> ${t("vehicle auctions open now", "건의 차량 공매 진행 중")}`, "https://nopgae.github.io/used-car-compare/live");
+    }).catch(() => drop("live-auctions"));
+  });
+
+  // Search: ask the serverless function; on the GitHub Pages copy (no server) run the same ranking code here
+  const askForm = document.querySelector(".ask form");
+  const askInput = askForm.querySelector("input");
+  const results = document.querySelector(".results");
+  const askMeta = document.getElementById("ask-meta");
+  let local;
+  const loadScript = (src) => new Promise((ok, fail) => {
+    const el = document.createElement("script");
+    el.src = src; el.onload = ok; el.onerror = fail;
+    document.head.append(el);
+  });
+  const searchHere = async (q) => {
+    if (!local) {
+      const [, corpus] = await Promise.all([loadScript("rag/retrieve.js"), getJSON("rag/corpus.json")]);
+      local = { index: RAG.buildIndex(corpus.chunks), total: corpus.chunks.length };
+    }
+    return { mode: "browser", passages: RAG.search(local.index, q, 4), total: local.total };
+  };
+  // Show the part of the passage around the first matching word, with the query words marked
+  const snippet = (text, q) => {
+    const words = (q.toLowerCase().match(/[a-z0-9]{3,}|[가-힣]{2,}/g) || []).map((w) => (/[가-힣]/.test(w) ? w.slice(0, 2) : w));
+    if (!words.length) return esc(text.slice(0, 320));
+    const re = new RegExp("(" + words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+    const at = text.search(re);
+    const from = Math.max(0, (at < 0 ? 0 : at) - 90);
+    const cut = (from ? "… " : "") + text.slice(from, from + 330) + (from + 330 < text.length ? " …" : "");
+    return esc(cut).replace(re, "<mark>$1</mark>");
+  };
+  const render = (q, data, ms) => {
+    const cards = [];
+    for (const c of data.claims || []) {
+      cards.push(`<div class="claim"><p>${esc(c.text)}</p><q>${esc(c.quote)}</q></div>`);
+    }
+    data.passages.forEach((p, i) => {
+      cards.push(`<a class="passage" href="${esc(p.url)}" target="_blank" rel="noreferrer" style="animation-delay:${i * 60}ms">
+        <span class="src"><span><b>${i + 1}</b> ${esc(p.title)}${p.heading ? " · " + esc(p.heading) : ""}</span><span>BM25 ${p.score}</span></span>
+        <p>${snippet(p.text, q)}</p></a>`);
+    });
+    if (!data.passages.length) {
+      cards.push(`<div class="passage"><p>${t("No passage matches. Try a project name, or a word such as MCP, evaluation or deploy.", "맞는 구절이 없습니다. 프로젝트 이름이나 MCP, 평가, 배포 같은 단어로 찾아보세요.")}</p></div>`);
+    }
+    results.innerHTML = cards.join("");
+    const n = data.passages.length;
+    const where = data.mode === "browser"
+      ? t("ranked in your browser (this copy has no server)", "브라우저에서 순위 계산 (이 사본에는 서버가 없음)")
+      : data.mode === "answer"
+        ? t(`server function · answer by ${esc(data.model)}, ${data.dropped} unquoted sentence(s) dropped`, `서버 함수 · ${esc(data.model)} 답변, 인용 없는 문장 ${data.dropped}개 제외`)
+        : t("server function · no model call", "서버 함수 · 모델 호출 없음");
+    askMeta.innerHTML = `${where} · ${t(`top ${n} of ${data.total} passages`, `구절 ${data.total}개 중 상위 ${n}개`)} · ${ms} ms`;
+  };
+  const ask = async (q) => {
+    q = q.trim();
+    if (!q) return;
+    askInput.value = q;
+    results.setAttribute("aria-busy", "true");
+    const started = performance.now();
+    let data;
+    try {
+      const res = await fetch("/api/ask?q=" + encodeURIComponent(q));
+      if (!res.ok || !(res.headers.get("content-type") || "").includes("json")) throw new Error("no server");
+      data = await res.json();
+    } catch {
+      data = await searchHere(q);
+    }
+    render(q, data, Math.round(performance.now() - started));
+    results.removeAttribute("aria-busy");
+  };
+  askForm.addEventListener("submit", (e) => { e.preventDefault(); ask(askInput.value); });
+  document.querySelectorAll(".suggest button").forEach((b) => b.addEventListener("click", () => ask(document.documentElement.lang === "ko" ? b.dataset.qKo : b.dataset.qEn)));
+  // "/" or Cmd/Ctrl+K jumps to the search box
+  addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey))) {
+      e.preventDefault();
+      askInput.focus();
+      askInput.scrollIntoView({ block: "center" });
+    }
+  });
+
+  // Eval numbers are read from the file the eval script writes, so the page cannot disagree with the repo
+  const SETTING_KO = ["단어만", "+ 한글 두 글자 단위", "+ 한→영 용어집 (적용 중)"];
+  getJSON("rag/eval-results.json").then((ev) => {
+    const pct = (x) => Math.round(x * 100) + "%";
+    const shipped = ev.rows.at(-1).all, base = ev.rows[0].all;
+    document.getElementById("eval-table").innerHTML =
+      `<thead><tr><th>${t(`${ev.questions} questions`, `질문 ${ev.questions}개`)}</th><th>${t("1st", "1위")}</th><th>${t("top 3", "3위 안")}</th></tr></thead><tbody>` +
+      ev.rows.map((r, i) => `<tr${i === ev.rows.length - 1 ? ' class="shipped"' : ""}><td>${t(esc(r.setting), SETTING_KO[i] || esc(r.setting))}</td><td>${pct(r.all.hit1)}</td><td>${pct(r.all.hit3)}</td></tr>`).join("") + "</tbody>";
+    document.getElementById("ask-eval").innerHTML =
+      t(`eval: answer passage in the top 3 for ${pct(shipped.hit3)} of ${ev.questions} labelled questions (words only: ${pct(base.hit3)}) · `,
+        `평가: 정답을 붙인 질문 ${ev.questions}개 중 ${pct(shipped.hit3)}에서 정답 구절이 3위 안 (단어만: ${pct(base.hit3)}) · `) +
+      `<a href="${SITE_REPO}rag/eval.mjs" target="_blank" rel="noreferrer">${t("how it is measured ↗", "측정 방법 ↗")}</a>`;
+  }).catch(() => document.getElementById("eval").remove());
+
+  // Agent-team walkthrough: a step lights up the boxes it involves
+  const stepBtns = [...document.querySelectorAll(".steps button")];
+  const stepTexts = [...document.querySelectorAll(".step-text > p")];
+  let step = 0, autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const showStep = (i) => {
+    step = i;
+    const on = stepBtns[i].dataset.on.split(" ");
+    stepBtns.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+    stepTexts.forEach((p, j) => p.classList.toggle("on", j === i));
+    document.querySelectorAll(".flow .node").forEach((n) => n.classList.toggle("on", on.includes(n.id.slice(2))));
+  };
+  stepBtns.forEach((b, i) => b.addEventListener("click", () => { autoplay = false; showStep(i); }));
+  showStep(0);
+  // Advance on its own only while the tile is on screen and nobody has clicked a step
+  let flowVisible = false;
+  new IntersectionObserver(([e]) => { flowVisible = e.isIntersecting; }, { threshold: 0.3 }).observe(document.querySelector(".flow"));
+  setInterval(() => { if (autoplay && flowVisible && !document.hidden) showStep((step + 1) % stepBtns.length); }, 5200);
 </script>
 </body>
 </html>
