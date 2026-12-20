@@ -14,6 +14,7 @@ const DOCS = [
   ["agent-orchestration-casebook", "postmortems/02-daily-limit.md", "Casebook — postmortem 02, daily request limit used up"],
   ["agent-orchestration-casebook", "postmortems/03-autosuggest.md", "Casebook — postmortem 03, autosuggest read as an instruction"],
   ["agent-orchestration-casebook", "postmortems/04-idle-session.md", "Casebook — postmortem 04, idle browser session closed the tabs"],
+  ["agent-orchestration-casebook", "postmortems/05-stale-deploy.md", "Casebook — postmortem 05, a stale run overwrote a newer deploy"],
   ["lyrics-overlay", "README.md", "Lyrics Overlay — README"],
   ["reddit-sentiment-roberta", "README.md", "Reddit sentiment — README"],
   ["feelreel-mini", "README.md", "feelreel-mini — README"],
