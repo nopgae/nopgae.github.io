@@ -100,7 +100,7 @@ test("mcp: a notification gets no reply, an unknown method gets -32601", () => {
 
 test("mcp: search_portfolio returns passages with their source URL", () => {
   const names = rpc("tools/list").result.tools.map((t) => t.name);
-  assert.deepEqual(names, ["search_portfolio", "list_projects"]);
+  assert.deepEqual(names, ["search_portfolio", "list_projects", "query_graph"]);
   const out = rpc("tools/call", { name: "search_portfolio", arguments: { query: "스타벅스 주차 MCP 도구", limit: 2 } }).result;
   assert.ok(!out.isError);
   assert.match(out.content[0].text, /starbucks-parking-finder/);

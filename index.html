@@ -313,6 +313,13 @@
     transition: border-color 0.15s, color 0.15s;
   }
   .suggest button:hover { border-color: var(--faint); color: var(--heading); }
+  .suggest button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  #graph-sub button { font-size: 0.76rem; }
+  .passage .src a { color: inherit; }
+  .passage .ev { display: block; margin-top: 0.2rem; font-family: var(--mono); font-size: 0.72rem; }
+  #graph-results .src { flex-wrap: wrap; gap: 0.2rem 1rem; }
+  .passage .ev a { display: block; width: fit-content; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--faint); }
+  .passage .ev a:hover { color: var(--accent); }
   .meta-line { margin-top: 1rem; font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
   .meta-line a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
   .meta-line a:hover { color: var(--accent); }
@@ -423,8 +430,8 @@
   .i18n > span { grid-area: 1 / 1; }
   .i18n > [lang="ko"] { word-break: keep-all; }
   /* Short live text: the hidden language takes no room, so the line has no gaps */
-  html[lang="ko"] :is(.livebar, .meta-line, .suggest, .evalt) .i18n > [lang="en"],
-  html:not([lang="ko"]) :is(.livebar, .meta-line, .suggest, .evalt) .i18n > [lang="ko"] { display: none; }
+  html[lang="ko"] :is(.livebar, .meta-line, .suggest, .evalt, .ev) .i18n > [lang="en"],
+  html:not([lang="ko"]) :is(.livebar, .meta-line, .suggest, .evalt, .ev) .i18n > [lang="ko"] { display: none; }
   /* In buttons and nav links the shorter copy sits centered in the fixed box */
   .btn .i18n > span, .topbar a.link .i18n > span { justify-self: center; text-align: center; }
   html[lang="ko"] .i18n > [lang="en"], html:not([lang="ko"]) .i18n > [lang="ko"] { visibility: hidden; opacity: 0; }
@@ -517,7 +524,7 @@
         <div class="meta-line" id="ask-meta"></div>
         <div class="meta-line" id="ask-eval"></div>
         <p class="pdr" data-ko="모델이 답을 쓰는 단계도 만들고 테스트했습니다. 문장마다 구절을 인용해야 하고, 인용이 구절에 없는 문장은 코드에서 뺍니다. 이 공개 페이지에서는 꺼 두어서, 검색은 모델을 부르지 않고 비용도 들지 않습니다.">Writing the answer with a model is built and tested too: each sentence must quote a passage, and a sentence whose quote is not in the passage is dropped in code. It is switched off on this public page, so a search calls no model and costs nothing.</p>
-        <p class="pdr mcp-line" data-ko="에이전트도 물어볼 수 있습니다. 같은 검색을 읽기 전용 도구 2개짜리 원격 MCP 서버로도 내놓았습니다. SDK 없이 프로토콜에 맞춰 직접 썼고, 공식 SDK 클라이언트로 확인했습니다. &lt;code&gt;claude mcp add --transport http jongin-portfolio https://jonginchoi.vercel.app/api/mcp&lt;/code&gt;">Agents can ask too: the same search is a remote MCP server with two read-only tools, written against the protocol without an SDK and checked with the official SDK client. <code>claude mcp add --transport http jongin-portfolio https://jonginchoi.vercel.app/api/mcp</code></p>
+        <p class="pdr mcp-line" data-ko="에이전트도 물어볼 수 있습니다. 같은 검색을 읽기 전용 도구 3개짜리 원격 MCP 서버로도 내놓았습니다. SDK 없이 프로토콜에 맞춰 직접 썼고, 공식 SDK 클라이언트로 확인했습니다. &lt;code&gt;claude mcp add --transport http jongin-portfolio https://jonginchoi.vercel.app/api/mcp&lt;/code&gt;">Agents can ask too: the same search is a remote MCP server with three read-only tools, written against the protocol without an SDK and checked with the official SDK client. <code>claude mcp add --transport http jongin-portfolio https://jonginchoi.vercel.app/api/mcp</code></p>
       </div>
     </div>
   </section>
@@ -568,6 +575,7 @@
             <tr><td data-ko="문서 검색과 인용 확인">Doc search with quote checking</td><td data-ko="공매 앱의 문서를 절로 나눠 BM25로 찾고, 인용은 원문에 글자 그대로 있을 때만 받아들입니다. 정답을 붙인 질문 22개 중 17개가 3위 안, 10개가 1위입니다.">The auction app's docs are split into sections and ranked with BM25, and a quote is accepted only if it appears word for word in the source. Of 22 labelled questions, 17 land in the top three and 10 at rank one.</td><td><a href="https://nopgae.github.io/used-car-compare/docs-search/" target="_blank" rel="noreferrer">used-car-compare/docs-search</a><br><a href="https://github.com/nopgae/used-car-compare/blob/main/docs/SEARCH-EVAL.md" target="_blank" rel="noreferrer">docs/SEARCH-EVAL.md</a></td></tr>
             <tr><td data-ko="검색 + CI를 막는 평가">Retrieval with an eval that gates CI</td><td data-ko="이 페이지의 검색입니다. 정답을 붙인 질문 45개로 세 가지 설정을 비교하고, 빌드가 넘어야 하는 하한을 둡니다.">The search on this page: 45 labelled questions, three settings compared, and a floor the build must stay above.</td><td><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/eval.mjs" target="_blank" rel="noreferrer">rag/eval.mjs</a><br><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/retrieve.js" target="_blank" rel="noreferrer">rag/retrieve.js</a></td></tr>
             <tr><td data-ko="인용해야 하는 생성 답변">Generated answers that must quote</td><td data-ko="모델이 쓴 문장은 인용이 해당 구절에 실제로 있을 때만 남깁니다.">A sentence from the model is kept only if its quote is found in the passage it cites.</td><td><a href="https://github.com/nopgae/nopgae.github.io/blob/main/rag/verify.js" target="_blank" rel="noreferrer">rag/verify.js</a><br><a href="https://github.com/nopgae/nopgae.github.io/blob/main/api/ask.js" target="_blank" rel="noreferrer">api/ask.js</a></td></tr>
+            <tr><td data-ko="주장과 근거의 온톨로지">An ontology of claims and evidence</td><td data-ko="프로젝트, 역량, 주장, 근거 파일을 타입이 있는 그래프로 묶었습니다(JSON-LD, 작은 RDFS 어휘). 관계가 다른 타입이나 없는 항목을 가리키거나, 주장 문장이 이 페이지에 없으면 테스트가 실패합니다.">Projects, capabilities, claims and evidence files as a typed graph (JSON-LD with a small RDFS vocabulary). A test fails if a relation points at the wrong type or at nothing, or if a claim's sentence is no longer on this page.</td><td><a href="https://github.com/nopgae/nopgae.github.io/blob/main/ontology/graph.json" target="_blank" rel="noreferrer">ontology/graph.json</a><br><a href="https://github.com/nopgae/nopgae.github.io/blob/main/ontology/graph.js" target="_blank" rel="noreferrer">ontology/graph.js</a><br><a href="#graph" data-ko="↓ 아래 타일">↓ the tile below</a></td></tr>
             <tr><td data-ko="코딩 에이전트 여러 개를 한 팀으로">Several coding agents as one team</td><td data-ko="Claude Code 세션들을 리더, 작업자, 검토 단계, 예약된 점검, 읽기 전용 감사로 나눠 운영합니다.">Claude Code sessions with a leader, workers, a review gate, scheduled check-ins and a read-only audit.</td><td><a href="https://github.com/nopgae/agent-orchestration-casebook" target="_blank" rel="noreferrer">agent-orchestration-casebook</a><br><a href="#orchestration" data-ko="↑ 위 타일">↑ the tile above</a></td></tr>
             <tr><td data-ko="비전·언어 모델">Vision-language model</td><td data-ko="LLaVA 7B로 게시물의 감정을 일으킨 이미지 요소를 찾습니다.">LLaVA 7B finds which part of an image triggered the emotion in a post.</td><td><a href="https://github.com/nopgae/feelreel-mini" target="_blank" rel="noreferrer">feelreel-mini</a></td></tr>
             <tr><td data-ko="AI가 쓴 코드는 테스트 뒤에 반영">Tests before AI-written code is merged</td><td data-ko="Claude Code와 함께 쓴 코드는 직접 실행하고 테스트한 뒤에만 반영합니다. 공매 앱의 Vitest 테스트는 86개입니다.">Code written with Claude Code is run and tested before it goes in; the auction app has 86 Vitest tests.</td><td><a href="https://github.com/nopgae/used-car-compare#readme" target="_blank" rel="noreferrer">used-car-compare</a></td></tr>
@@ -581,6 +589,17 @@
         <table class="evalt" id="eval-table"></table>
         <div class="spacer"></div>
         <p class="pdr" data-ko="질문과 정답은 제가 만든 것이라, 벤치마크가 아니라 회귀 검사로 읽어 주세요.">Questions and labels are mine, so read this as a regression check, not a benchmark.</p>
+      </div>
+
+      <div class="tile span-6" id="graph">
+        <span class="kicker" data-ko="온톨로지 · 페이지를 열 때 저장소에서 읽음">Ontology · read from the repo at page load</span>
+        <h3 data-ko="역량을 고르면 주장과 근거 파일이 나옵니다">Pick a capability, get the claim and the file behind it</h3>
+        <p data-ko="이 페이지의 주장을 타입이 있는 그래프로도 정리했습니다: 프로젝트, 역량, 주장, 근거 파일. 주장은 이 페이지의 문장을 그대로 옮긴 것이고, 확인할 수 있는 링크와 묶여 있습니다. 프로젝트가 어떤 역량을 보여 주는지는 손으로 적지 않고 주장에서 끌어내며, 좁은 역량은 그 위의 넓은 역량에도 셉니다.">The claims on this page are also kept as a typed graph: projects, capabilities, claims and evidence files. A claim is a sentence copied from this page, tied to the link where it can be checked. Which capabilities a project demonstrates is not written by hand; it is derived from the claims, and a narrow capability counts for the broader one above it.</p>
+        <div class="suggest" id="graph-caps" role="group" aria-label="Capabilities"></div>
+        <div class="suggest" id="graph-sub" role="group" aria-label="Narrower capabilities"></div>
+        <div class="results" id="graph-results" aria-live="polite"></div>
+        <div class="meta-line" id="graph-meta"></div>
+        <p class="pdr" data-ko="에이전트는 위 MCP 서버의 query_graph 도구로 같은 그래프를 조회합니다. 손으로 관리하는 작은 그래프입니다. 어휘는 타입 5개와 관계 6개이고, 추론은 위의 두 규칙뿐입니다.">Agents read the same graph through the query_graph tool of the MCP server above. It is small and kept by hand: a vocabulary of five types and six relations, and no inference beyond the two rules above.</p>
       </div>
 
       <a class="tile span-6" href="https://github.com/nopgae/starbucks-parking-finder" target="_blank" rel="noreferrer">
@@ -939,7 +958,7 @@
     results.removeAttribute("aria-busy");
   };
   askForm.addEventListener("submit", (e) => { e.preventDefault(); ask(askInput.value); });
-  document.querySelectorAll(".suggest button").forEach((b) => b.addEventListener("click", () => ask(document.documentElement.lang === "ko" ? b.dataset.qKo : b.dataset.qEn)));
+  document.querySelectorAll("#ask .suggest button").forEach((b) => b.addEventListener("click", () => ask(document.documentElement.lang === "ko" ? b.dataset.qKo : b.dataset.qEn)));
   // "/" or Cmd/Ctrl+K jumps to the search box
   addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
@@ -963,6 +982,34 @@
         `평가: 정답을 붙인 질문 ${ev.questions}개 중 ${pct(shipped.hit3)}에서 정답 구절이 3위 안 (단어만: ${pct(base.hit3)}) · `) +
       `<a href="${SITE_REPO}rag/eval.mjs" target="_blank" rel="noreferrer">${t("how it is measured ↗", "측정 방법 ↗")}</a>`;
   }).catch(() => document.getElementById("eval").remove());
+
+  // The claim graph: pick a capability, list the projects that demonstrate it, each claim and where to check it
+  const KIND_KO = { code: "코드", test: "테스트", eval: "평가", doc: "문서", data: "데이터", live: "실행 화면", repo: "저장소" };
+  Promise.all([loadScript("ontology/graph.js"), getJSON("ontology/graph.json")]).then(([, doc]) => {
+    const g = GRAPH.load(doc), node = (id) => g.nodes.get(id), all = [...g.nodes.values()];
+    const name = (id) => t(esc(GRAPH.label(node(id), "en")), esc(GRAPH.label(node(id), "ko")));
+    const count = (type) => all.filter((n) => n.type === type).length;
+    const chips = (ids, picked) => ids.map((id) => `<button type="button" data-cap="${id}" aria-pressed="${id === picked}">${name(id)}</button>`).join("");
+    const path = (url) => url.replace(/^https:\/\/(github\.com\/(nopgae\/)?)?/, "").replace(/\/(blob|tree)\/main|#readme$/g, "").replace(/\/$/, "");
+    const evidence = (id) => `<a href="${esc(node(id).url)}" target="_blank" rel="noreferrer">${t(node(id).kind, KIND_KO[node(id).kind])}: ${esc(path(node(id).url))} ↗</a>`;
+    const pick = (cap) => {
+      const top = node(cap).broader || cap;
+      document.getElementById("graph-caps").innerHTML = chips(all.filter((n) => n.type === "Capability" && !n.broader).map((n) => n.id), top);
+      document.getElementById("graph-sub").innerHTML = chips(all.filter((n) => n.broader === top).map((n) => n.id), cap);
+      const claims = [...new Set(GRAPH.match(g, { p: "shows", o: cap }).map((x) => x.s))];
+      const projects = GRAPH.match(g, { p: "demonstrates", o: cap }).map((x) => x.s);
+      document.getElementById("graph-results").innerHTML = projects.map((p) =>
+        `<div class="passage"><div class="src"><a href="${esc(node(p).url)}" target="_blank" rel="noreferrer"><b>${name(p)}</b></a><span>${GRAPH.list(node(p).uses).map((u) => esc(GRAPH.label(node(u)))).join(" · ")}</span></div>` +
+        claims.filter((c) => GRAPH.list(node(c).about).includes(p)).map((c) =>
+          `<p>${t(esc(node(c).text.en), esc(node(c).text.ko))}<span class="ev">${GRAPH.list(node(c).supportedBy).map(evidence).join("")}</span></p>`).join("") + "</div>").join("");
+      document.getElementById("graph-meta").innerHTML =
+        t(`${projects.length} of ${count("Project")} projects · ${claims.length} of ${count("Claim")} claims · ${count("Evidence")} evidence links in the graph · `,
+          `프로젝트 ${count("Project")}개 중 ${projects.length}개 · 주장 ${count("Claim")}개 중 ${claims.length}개 · 그래프의 근거 링크 ${count("Evidence")}개 · `) +
+        `<a href="${SITE_REPO}ontology/README.md" target="_blank" rel="noreferrer">${t("how it is built and checked ↗", "만든 방법과 검사 ↗")}</a>`;
+    };
+    document.getElementById("graph").addEventListener("click", (e) => { const b = e.target.closest("[data-cap]"); if (b) pick(b.dataset.cap); });
+    pick("cap/evaluation");
+  }).catch(() => document.getElementById("graph").remove());
 
   // Agent-team walkthrough: a step lights up the boxes it involves
   const stepBtns = [...document.querySelectorAll(".steps button")];

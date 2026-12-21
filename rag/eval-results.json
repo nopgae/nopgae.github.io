@@ -1,6 +1,6 @@
 {
- "corpusBuilt": "2026-12-20",
- "passages": 184,
+ "corpusBuilt": "2026-12-21",
+ "passages": 186,
  "questions": 45,
  "floor": 0.9,
  "rows": [
@@ -8,9 +8,9 @@
    "setting": "words only",
    "all": {
     "n": 45,
-    "hit1": 0.622,
+    "hit1": 0.6,
     "hit3": 0.844,
-    "mrr": 0.74
+    "mrr": 0.729
    },
    "ko": {
     "n": 23,
@@ -20,18 +20,18 @@
    },
    "en": {
     "n": 22,
-    "hit1": 0.727,
+    "hit1": 0.682,
     "hit3": 0.909,
-    "mrr": 0.818
+    "mrr": 0.795
    }
   },
   {
    "setting": "+ Korean character pairs",
    "all": {
     "n": 45,
-    "hit1": 0.711,
+    "hit1": 0.689,
     "hit3": 0.933,
-    "mrr": 0.812
+    "mrr": 0.801
    },
    "ko": {
     "n": 23,
@@ -41,18 +41,18 @@
    },
    "en": {
     "n": 22,
-    "hit1": 0.773,
+    "hit1": 0.727,
     "hit3": 0.955,
-    "mrr": 0.856
+    "mrr": 0.833
    }
   },
   {
    "setting": "+ Korean→English glossary (shipped)",
    "all": {
     "n": 45,
-    "hit1": 0.8,
+    "hit1": 0.778,
     "hit3": 0.956,
-    "mrr": 0.87
+    "mrr": 0.859
    },
    "ko": {
     "n": 23,
@@ -62,9 +62,9 @@
    },
    "en": {
     "n": 22,
-    "hit1": 0.773,
+    "hit1": 0.727,
     "hit3": 0.955,
-    "mrr": 0.856
+    "mrr": 0.833
    }
   }
  ],
@@ -75,6 +75,10 @@
   },
   {
    "q": "무료 주차 2시간 되는 매장을 어떻게 찾나요?",
+   "rank": 2
+  },
+  {
+   "q": "Which MCP tool does the Starbucks project expose?",
    "rank": 2
   },
   {

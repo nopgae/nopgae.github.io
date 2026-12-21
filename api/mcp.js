@@ -1,8 +1,10 @@
-// POST /api/mcp  →  this portfolio as an MCP server, so an agent can search it the way the page does.
+// POST /api/mcp  →  this portfolio as an MCP server, so an agent can search it and query its graph the way the page does.
 // Streamable HTTP transport, stateless: one JSON-RPC request in, one JSON response out. No SDK, no model call.
 //   claude mcp add --transport http jongin-portfolio https://jonginchoi.vercel.app/api/mcp
 const { buildIndex, search } = require("../rag/retrieve.js");
 const corpus = require("../rag/corpus.json");
+const GRAPH = require("../ontology/graph.js");
+const graph = GRAPH.load(require("../ontology/graph.json"));
 
 const index = buildIndex(corpus.chunks);
 const VERSIONS = ["2025-06-18", "2025-03-26"]; // protocol versions this server answers in
@@ -29,7 +31,53 @@ const TOOLS = [
     description: "List the projects on the portfolio, each with a one-paragraph summary and a link. Takes no arguments.",
     inputSchema: { type: "object", properties: {} },
   },
+  {
+    name: "query_graph",
+    description:
+      "Query the portfolio as a typed graph (subject, predicate, object). Types: Project, Capability, Claim, Evidence, Tech. " +
+      "Predicates: about (Claim→Project), shows (Claim→Capability), supportedBy (Claim→Evidence), uses (Project→Tech), " +
+      "broader (Capability→Capability), demonstrates (Project→Capability, derived from the claims). " +
+      "A capability as object also matches the narrower ones under it. Ids look like project/used-car-compare, cap/evaluation, tech/python. " +
+      "Call with no arguments for the list of ids. Example: which projects have an eval, and where is it? {\"predicate\":\"shows\",\"object\":\"cap/evaluation\"}",
+    inputSchema: {
+      type: "object",
+      properties: {
+        subject: { type: "string", description: "A node id, e.g. project/job-apply-agent" },
+        predicate: { type: "string", enum: ["about", "shows", "supportedBy", "uses", "broader", "demonstrates"] },
+        object: { type: "string", description: "A node id, e.g. cap/mcp-server" },
+        type: { type: "string", enum: ["Project", "Capability", "Claim"], description: "Keep only rows whose subject has this type" },
+      },
+    },
+  },
 ];
+
+// One graph node as a line an agent can read; a claim carries its sentence, the projects it is about and where to check it
+const urls = (ids) => GRAPH.list(ids).map((id) => graph.nodes.get(id).url).join(" , ");
+function show(id) {
+  const n = graph.nodes.get(id);
+  if (n.type === "Claim") return `${id} "${n.text.en}" (about: ${GRAPH.list(n.about).join(", ")}; check: ${urls(n.supportedBy)})`;
+  return `${id}${GRAPH.label(n, "en") ? ` (${GRAPH.label(n, "en")})` : ""}${n.url ? " " + n.url : ""}`;
+}
+
+function queryGraph(args) {
+  const q = { s: args.subject, p: args.predicate, o: args.object, type: args.type };
+  for (const id of [q.s, q.o]) {
+    if (id !== undefined && !graph.nodes.has(id)) return text(`No node "${id}". Call query_graph with no arguments to list the ids.`, true);
+  }
+  if (q.p !== undefined && !graph.props.has(q.p)) return text(`No predicate "${q.p}". Use one of: about, shows, supportedBy, uses, broader, demonstrates.`, true);
+  if (!q.s && !q.p && !q.o && !q.type) {
+    const of = (type) => [...graph.nodes.values()].filter((n) => n.type === type);
+    const caps = of("Capability").filter((c) => !c.broader).map((top) => `${top.id}: ${of("Capability").filter((c) => c.broader === top.id).map((c) => c.id).join(", ")}`);
+    return text(
+      `${of("Project").length} projects, ${of("Capability").length} capabilities, ${of("Claim").length} claims, ${of("Evidence").length} evidence links.\n\n` +
+        `Projects: ${of("Project").map((n) => n.id).join(", ")}\n\nCapabilities, broad: narrow\n${caps.join("\n")}\n\nTech: ${of("Tech").map((n) => n.id).join(", ")}`
+    );
+  }
+  const rows = GRAPH.match(graph, q);
+  if (!rows.length) return text("No triple matches. Drop one of the arguments, or call query_graph with no arguments to see what is in the graph.");
+  return text(rows.slice(0, 40).map((t) => `${show(t.s)}\n  ${t.p}${t.inferred ? " (derived)" : ""} → ${show(t.o)}`).join("\n") +
+    `\n\n(${Math.min(40, rows.length)} of ${rows.length} triples)`);
+}
 
 const text = (s, isError) => ({ content: [{ type: "text", text: s }], ...(isError ? { isError: true } : {}) });
 
@@ -53,6 +101,7 @@ function callTool(name, args) {
         `\n\n(${hits.length} of ${corpus.chunks.length} passages, ranked by BM25; corpus built ${corpus.built})`
     );
   }
+  if (name === "query_graph") return queryGraph(args);
   return null;
 }
 
@@ -69,7 +118,7 @@ function handle(msg) {
         protocolVersion: VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : VERSIONS[0],
         capabilities: { tools: {} },
         serverInfo: { name: "jongin-portfolio", version: corpus.built },
-        instructions: "Read-only search over Jongin Choi's public project write-ups. Start with list_projects, then search_portfolio.",
+        instructions: "Read-only search over Jongin Choi's public project write-ups. Start with list_projects, then search_portfolio. For questions that list or count (which projects have X, where is the evidence for Y) use query_graph.",
       });
     case "ping":
       return ok({});
