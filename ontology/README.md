@@ -1,6 +1,6 @@
 # The claim graph
 
-The portfolio page makes claims ("86 Vitest tests", "passed 10 of 10"). This folder keeps those claims as a small typed graph, so the question "where can I check that?" has an answer a program can follow, and so does "which projects have an eval?".
+The portfolio page makes claims ("more than 80 Vitest tests", "passed 10 of 10"). This folder keeps those claims as a small typed graph, so the question "where can I check that?" has an answer a program can follow, and so does "which projects have an eval?".
 
 | File | What it is |
 | --- | --- |

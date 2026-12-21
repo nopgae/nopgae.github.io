@@ -135,7 +135,7 @@
     { "id": "claim/uc-web", "type": "Claim", "about": "project/used-car-compare", "shows": ["cap/web-app", "cap/data-pipeline"], "supportedBy": ["ev/uc-live", "ev/uc-readme"],
       "text": { "en": "Next.js app that collects 79K vehicle auction results from the Onbid public API into MySQL", "ko": "온비드 공공 API의 차량 공매 결과 7.9만 건을 MySQL에 모아" } },
     { "id": "claim/uc-mcp", "type": "Claim", "about": "project/used-car-compare", "shows": "cap/mcp-server", "supportedBy": ["ev/uc-mcp-server", "ev/uc-mcp-doc"],
-      "text": { "en": "Auction data as six agent tools", "ko": "공매 데이터를 에이전트 도구 6개로" } },
+      "text": { "en": "Auction data as seven agent tools", "ko": "공매 데이터를 에이전트 도구 7개로" } },
     { "id": "claim/skills", "type": "Claim", "about": ["project/used-car-compare", "project/starbucks-parking-finder"], "shows": "cap/agent-skill", "supportedBy": ["ev/uc-skill", "ev/sb-skill"],
       "text": { "en": "Data, a search script and instructions packaged so an assistant answers from the original notes", "ko": "데이터와 검색 스크립트, 사용 지침을 묶어 AI가 원문을 근거로 답하게 했습니다" } },
     { "id": "claim/uc-replay", "type": "Claim", "about": "project/used-car-compare", "shows": "cap/agent-eval", "supportedBy": "ev/uc-agent-page",
@@ -153,7 +153,7 @@
     { "id": "claim/uc-auc", "type": "Claim", "about": "project/used-car-compare", "shows": "cap/ml-model", "supportedBy": "ev/uc-readme",
       "text": { "en": "first-round sale predicted with logistic regression (AUC 0.79 vs. 0.77 for a simple rule)", "ko": "첫 회차 낙찰 여부는 로지스틱 회귀(AUC 0.79, 단순 규칙 0.77)" } },
     { "id": "claim/uc-tests", "type": "Claim", "about": "project/used-car-compare", "shows": "cap/testing", "supportedBy": "ev/uc-readme",
-      "text": { "en": "the auction app has 86 Vitest tests", "ko": "공매 앱의 Vitest 테스트는 86개입니다" } },
+      "text": { "en": "the auction app has more than 80 Vitest tests", "ko": "공매 앱의 Vitest 테스트는 80개가 넘습니다" } },
     { "id": "claim/uc-numbers", "type": "Claim", "about": "project/used-car-compare", "shows": ["cap/ci-gate", "cap/testing"], "supportedBy": "ev/uc-numbers-test",
       "text": { "en": "reads the documented numbers and compares them with the file the evaluation writes, so a stale number fails the test run", "ko": "문서에 적힌 숫자를 읽어 평가 스크립트가 쓴 파일과 비교하므로, 낡은 숫자는 테스트에서 실패합니다" } },
 

@@ -1,6 +1,6 @@
 {
  "corpusBuilt": "2026-12-21",
- "passages": 186,
+ "passages": 189,
  "questions": 45,
  "floor": 0.9,
  "rows": [
@@ -8,15 +8,15 @@
    "setting": "words only",
    "all": {
     "n": 45,
-    "hit1": 0.6,
+    "hit1": 0.622,
     "hit3": 0.844,
-    "mrr": 0.729
+    "mrr": 0.739
    },
    "ko": {
     "n": 23,
-    "hit1": 0.522,
+    "hit1": 0.565,
     "hit3": 0.783,
-    "mrr": 0.664
+    "mrr": 0.684
    },
    "en": {
     "n": 22,
@@ -29,15 +29,15 @@
    "setting": "+ Korean character pairs",
    "all": {
     "n": 45,
-    "hit1": 0.689,
+    "hit1": 0.733,
     "hit3": 0.933,
-    "mrr": 0.801
+    "mrr": 0.823
    },
    "ko": {
     "n": 23,
-    "hit1": 0.652,
+    "hit1": 0.739,
     "hit3": 0.913,
-    "mrr": 0.77
+    "mrr": 0.813
    },
    "en": {
     "n": 22,
@@ -50,15 +50,15 @@
    "setting": "+ Korean→English glossary (shipped)",
    "all": {
     "n": 45,
-    "hit1": 0.778,
+    "hit1": 0.8,
     "hit3": 0.956,
-    "mrr": 0.859
+    "mrr": 0.875
    },
    "ko": {
     "n": 23,
-    "hit1": 0.826,
+    "hit1": 0.87,
     "hit3": 0.957,
-    "mrr": 0.884
+    "mrr": 0.914
    },
    "en": {
     "n": 22,
@@ -91,7 +91,7 @@
   },
   {
    "q": "공매 데이터는 얼마나 자주 수집하나요?",
-   "rank": 0
+   "rank": 5
   },
   {
    "q": "What are the limits of the vehicle auction estimates?",
@@ -103,10 +103,6 @@
   },
   {
    "q": "What did you do as a research assistant at Penn State?",
-   "rank": 2
-  },
-  {
-   "q": "어떤 MCP 도구를 만들었나요?",
    "rank": 2
   }
  ]
