@@ -13,6 +13,7 @@ My portfolio: one hand-written `index.html` (no framework, no build step), two s
 | `api/mcp.js` | The same search as a remote MCP server (Streamable HTTP, stateless, three read-only tools). Written against the protocol without an SDK. |
 | `rag/` | Corpus builder, BM25 ranking, the labelled questions and the eval. Details: [rag/README.md](rag/README.md). |
 | `ontology/` | The page's claims as a typed graph (JSON-LD): projects, capabilities, claims, evidence links. Details: [ontology/README.md](ontology/README.md). |
+| `docs/adr/` | Decision records: what was asked, what was proposed (often by Claude Code), what was decided and what it cost. Start at [docs/adr/README.md](docs/adr/README.md). |
 | `test/` | Unit tests for the tokenizer, the glossary, the quote check, both functions and the graph. |
 | `.github/workflows/ci.yml` | Runs the tests and fails the push if the retrieval score drops below the floor, the published numbers do not match the corpus, or a claim in the graph is no longer on the page. |
 | `dev-server.mjs` | Local preview of the page and the function. |
