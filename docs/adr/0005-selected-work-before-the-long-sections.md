@@ -10,15 +10,15 @@ Eight sites were opened and measured (karpathy.ai, brittanychiang.com, eugeneyan
 
 ## Decision
 
-- A "Selected work" block directly under the hero: one card with a real screenshot (a saved agent run on the auction site) and a six-row index, each row a title, one line and one number already stated elsewhere on the page. Rows jump to the full tile.
+- A "Selected work" block directly under the hero: one card with a real screenshot (a saved agent run on the auction site) and a five-row index, each row a title, one line and one number already stated elsewhere on the page. Rows jump to the full tile.
 - The evidence table shows six rows and the claim graph results are clipped, each with a "show all" button. Nothing was removed from the HTML.
-- A tile for two merged open-source pull requests, which the page did not mention.
+- A tile for two merged open-source pull requests was added and removed the same day: on 2026-12-11 the user had decided to leave them out until there are more contributions, and Claude had not checked that decision before adding it.
 
 Who: the user asked for the design pass; Claude chose the changes without asking and reported them after.
 
 ## Result
 
-Projects are reachable from 613 px. Agents section 4,688 → 3,649 px. Retrieval eval hit@3 went from 0.956 to 0.933 (one more miss after the new tile; floor is 0.90), hit@1 stayed 0.80.
+Projects are reachable from 613 px. Agents section 4,688 → 3,649 px. Retrieval eval: see rag/eval-results.json for the current numbers.
 
 ## What got worse
 
