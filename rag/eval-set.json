@@ -29,7 +29,7 @@
   {"q": "팀원이 직접 찍은 사진에서는 성능이 어땠나요?", "expect": "Clueless", "answer": "0\\.859"},
   {"q": "How is the Clueless ML API deployed?", "expect": "Clueless", "answer": "Azure VM"},
   {"q": "What did you do as a research assistant at Penn State?", "expect": "FeelReel", "answer": "MTurk"},
-  {"q": "의료 진료기록 분류에서 어떤 모델이 더 좋았나요?", "expect": "Medical|의료", "answer": "로지스틱|logistic"},
+  {"q": "중고차 감가 분석에서 어떤 모델을 골랐나요?", "expect": "Depreciation|감가", "answer": "혼합효과|mixed-effects"},
   {"q": "협동로봇 프로젝트에서 맡은 역할은 무엇인가요?", "expect": "Cobot|협동로봇", "answer": "통합|Integration"},
   {"q": "낙찰가 추정은 어떻게 검증했나요?", "expect": "used-car-compare", "answer": "오차|검증|중앙값|median"},
   {"q": "What happens when the model says met without evidence?", "expect": "job-apply-agent", "answer": "downgrad|missing|미충족|내림"},

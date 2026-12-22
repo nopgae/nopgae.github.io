@@ -544,13 +544,14 @@
         <ul class="tags"><li>PyTorch</li><li>BERT</li><li>CLIP</li><li>ResNet-50</li></ul>
       </a>
 
-      <div class="tile span-3">
-        <span class="kicker" data-ko="수업 프로젝트 · DS 310 · 2024 가을">Coursework · DS 310 · Fall 2024</span>
-        <h3 data-ko="의료 진료기록 분류 모델">Medical Transcription Classifier</h3>
-        <p data-ko="TF-IDF(1~3그램)와 문서 길이 변수로 진료기록을 6개 진료과로 분류했습니다. XGBoost를 54개 조합 × 5-fold(270회)로 튜닝했지만, 희소 피처 때문에 튜닝하지 않은 로지스틱 회귀가 더 높았습니다(F1 0.763 vs 0.711).">Six-specialty classifier on TF-IDF (1–3 grams) plus length features. Tuned XGBoost over 54 configs × 5-fold CV (270 fits), and untuned logistic regression still won (F1 0.763 vs 0.711) because of sparse features.</p>
+      <div class="tile span-3" id="p-depreciation">
+        <span class="kicker" data-ko="개인 과제 · STAT 380 · 2025 봄, 2026.12 보강">Individual coursework · STAT 380 · Spring 2025, extended Dec 2026</span>
+        <h3 data-ko="중고차 감가 분석">Used-Car Depreciation Analysis</h3>
+        <p data-ko="(2025 봄) 미국 중고차 매물 5.6만 건을 R로 정리해 나이·주행거리 회귀와 모델별 감가율, 가격이 다시 오르는 시점을 분석했습니다. (2026.12, Claude Code와 함께) 기준선·선형·혼합효과·랜덤포레스트를 학습/시험으로 나눠 비교해 오차 중앙값을 35%에서 9.7%로 줄였고, 랜덤포레스트(9.9%)와 차이가 없어 모델별 감가율을 읽을 수 있는 쪽을 골랐습니다.">(Spring 2025) Cleaned 56K U.S. used-car listings in R; modeled price on age and mileage and estimated per-model depreciation and price-rebound ages. (Dec 2026, with Claude Code) Compared baselines, linear, mixed-effects and random forest models on a held-out test set, cutting median error from 35% to 9.7%; chose the mixed-effects model, on par with random forest (9.9%), because it gives a readable depreciation rate per model.</p>
+        <p class="pdr" data-ko="과제의 결론(&quot;평균 10.8년부터 가격 상승&quot;)을 모의실험으로 다시 검증했습니다. 값이 내려가기만 하는 시장에서도 10.7년이 나와 결론을 철회했습니다.">Re-tested my original finding that prices rebound at 10.8 years: simulated markets where prices only fall gave 10.7 years, so I retracted it.</p>
         <div class="spacer"></div>
-        <div class="big">0.807<small>weighted F1</small></div>
-        <ul class="tags"><li>scikit-learn</li><li>XGBoost</li><li>TF-IDF</li></ul>
+        <div class="big">9.7%<small data-ko="시험 데이터 오차 중앙값">median error, held-out</small></div>
+        <ul class="tags"><li>R</li><li>mixed-effects</li><li>simulation</li></ul>
       </div>
 
       <div class="tile span-3">

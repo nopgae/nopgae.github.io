@@ -1,6 +1,6 @@
 {
  "corpusBuilt": "2026-12-22",
- "passages": 189,
+ "passages": 187,
  "questions": 45,
  "floor": 0.9,
  "rows": [
@@ -8,63 +8,63 @@
    "setting": "words only",
    "all": {
     "n": 45,
-    "hit1": 0.622,
-    "hit3": 0.844,
-    "mrr": 0.739
+    "hit1": 0.667,
+    "hit3": 0.822,
+    "mrr": 0.746
    },
    "ko": {
     "n": 23,
-    "hit1": 0.565,
-    "hit3": 0.783,
-    "mrr": 0.684
+    "hit1": 0.522,
+    "hit3": 0.739,
+    "mrr": 0.641
    },
    "en": {
     "n": 22,
-    "hit1": 0.682,
+    "hit1": 0.818,
     "hit3": 0.909,
-    "mrr": 0.795
+    "mrr": 0.856
    }
   },
   {
    "setting": "+ Korean character pairs",
    "all": {
     "n": 45,
-    "hit1": 0.733,
-    "hit3": 0.933,
-    "mrr": 0.823
+    "hit1": 0.756,
+    "hit3": 0.911,
+    "mrr": 0.824
    },
    "ko": {
     "n": 23,
-    "hit1": 0.739,
+    "hit1": 0.696,
     "hit3": 0.913,
-    "mrr": 0.813
+    "mrr": 0.783
    },
    "en": {
     "n": 22,
-    "hit1": 0.727,
-    "hit3": 0.955,
-    "mrr": 0.833
+    "hit1": 0.818,
+    "hit3": 0.909,
+    "mrr": 0.867
    }
   },
   {
    "setting": "+ Korean→English glossary (shipped)",
    "all": {
     "n": 45,
-    "hit1": 0.8,
-    "hit3": 0.956,
-    "mrr": 0.875
+    "hit1": 0.822,
+    "hit3": 0.933,
+    "mrr": 0.876
    },
    "ko": {
     "n": 23,
-    "hit1": 0.87,
+    "hit1": 0.826,
     "hit3": 0.957,
-    "mrr": 0.914
+    "mrr": 0.884
    },
    "en": {
     "n": 22,
-    "hit1": 0.727,
-    "hit3": 0.955,
-    "mrr": 0.833
+    "hit1": 0.818,
+    "hit3": 0.909,
+    "mrr": 0.867
    }
   }
  ],
@@ -79,26 +79,22 @@
   },
   {
    "q": "Which MCP tool does the Starbucks project expose?",
-   "rank": 2
-  },
-  {
-   "q": "How many Starbucks stores have a parking note?",
-   "rank": 2
-  },
-  {
-   "q": "How is the auction price model validated?",
    "rank": 3
   },
   {
+   "q": "How is the auction price model validated?",
+   "rank": 4
+  },
+  {
    "q": "공매 데이터는 얼마나 자주 수집하나요?",
-   "rank": 5
+   "rank": 0
   },
   {
    "q": "What are the limits of the vehicle auction estimates?",
    "rank": 0
   },
   {
-   "q": "Which subreddits were compared for sentiment?",
+   "q": "중고차 앱의 테스트는 몇 개인가요?",
    "rank": 2
   },
   {
