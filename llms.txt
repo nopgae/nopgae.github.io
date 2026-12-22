@@ -1,0 +1,13 @@
+# Jongin Choi — AI Agent Engineer
+
+> Portfolio of Jongin Choi (Seoul). Agents and LLM tools whose claims are checked in code: quoted evidence, evals, tests.
+
+Agents can query this site instead of scraping it.
+
+- [MCP server](https://jonginchoi.vercel.app/api/mcp): remote, read-only. `claude mcp add --transport http jongin-portfolio https://jonginchoi.vercel.app/api/mcp`
+- [Search endpoint](https://jonginchoi.vercel.app/api/ask?q=evals): BM25 over the public write-ups, returns passages with sources
+- [Claim graph](https://jonginchoi.vercel.app/ontology/graph.json): every claim on the page with the file or run that backs it
+- [Retrieval eval](https://github.com/nopgae/nopgae.github.io/tree/main/rag): 45 questions, results and method
+- [Design decisions](https://github.com/nopgae/nopgae.github.io/tree/main/docs/adr)
+- [Resume (PDF)](https://jonginchoi.vercel.app/JonginChoi_Resume.pdf)
+- [GitHub](https://github.com/nopgae)
