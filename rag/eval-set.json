@@ -18,7 +18,7 @@
   {"q": "가사 싱크는 어떤 플레이어를 지원하나요?", "expect": "lyrics-overlay", "answer": "Spotify"},
   {"q": "Where do the synced lyrics come from?", "expect": "lyrics-overlay", "answer": "LRCLIB"},
   {"q": "가사 앱은 어떻게 설치하나요?", "expect": "lyrics-overlay", "answer": "brew|설치|Releases|dmg"},
-  {"q": "Which subreddits were compared for sentiment?", "expect": "reddit-sentiment-roberta", "answer": "r/supplychain|r/ecommerce"},
+  {"q": "Which subreddit was the most negative?", "expect": "reddit-sentiment-roberta", "answer": "r/ecommerce"},
   {"q": "레딧 감성 분석에 쓴 모델은 무엇인가요?", "expect": "reddit-sentiment-roberta", "answer": "RoBERTa"},
   {"q": "What does feelreel-mini do with LLaVA?", "expect": "feelreel-mini", "answer": "LLaVA"},
   {"q": "이미지에서 감정을 일으킨 요소를 어떻게 뽑았나요?", "expect": "feelreel-mini|reddit-sentiment-roberta", "answer": "LLaVA"},
